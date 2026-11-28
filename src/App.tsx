@@ -12,6 +12,8 @@ import { CustomersPage } from './pages/Customers';
 import { FinancePage } from './pages/Finance';
 import { ClassCategoriesPage } from './pages/ClassCategories';
 import { WeightLossClassesPage } from './pages/WeightLossClasses';
+import { WeightLossStudentsPage } from './pages/WeightLossStudents';
+import { NutritionClassesPage } from './pages/NutritionClasses';
 import { PlaceholderPage } from './components/PlaceholderPage';
 import { seedInitialDataIfNeeded } from './services/firebaseService';
 import { NAVIGATION_MODULES } from './constants/theme';
@@ -70,7 +72,7 @@ export default function App() {
             <div className="mb-4 bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2 rounded-xl text-xs font-bold flex items-center justify-between shadow-xs">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#16A34A]" />
-                <span>Đã kết nối Cloud Firestore thành công & đồng bộ dữ liệu Vòng 3!</span>
+                <span>Đã kết nối Cloud Firestore thành công & đồng bộ dữ liệu Vòng 4!</span>
               </div>
               <span className="text-[11px] text-[#8A6670] font-semibold">Firebase Project: rational-sensor-cvr20</span>
             </div>
@@ -86,6 +88,10 @@ export default function App() {
             <ClassCategoriesPage setActiveModule={setActiveModule} />
           ) : activeModule === 'weight_loss_classes' ? (
             <WeightLossClassesPage />
+          ) : activeModule === 'weight_loss_students' ? (
+            <WeightLossStudentsPage />
+          ) : activeModule === 'nutrition_classes' ? (
+            <NutritionClassesPage />
           ) : (
             <PlaceholderPage
               title={currentMod ? currentMod.name : 'Module'}
