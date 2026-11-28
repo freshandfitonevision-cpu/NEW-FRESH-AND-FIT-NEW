@@ -1,0 +1,6 @@
+{
+  "name": "Fresh & Fit Academy Manager",
+  "description": "Hệ thống quản lý toàn bộ hoạt động tuyển sinh, lớp học, giảng viên, điểm danh và cấp chứng chỉ của Fresh & Fit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

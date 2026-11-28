@@ -1,0 +1,1924 @@
+# Fresh & Fit Academy Manager · Bộ hồ sơ dự án
+
+> Tạo bằng Vibe Lab · TOPMAX · 28/11/2026
+
+## Cách dùng file này
+
+1. **Không dán cả file vào AI.** Chỉ copy phần chữ nằm *bên trong khung* ở Phần A.
+2. Mở Google AI Studio. Dán **Prompt tổng** vào ô nhập ở chế độ build (file luật đã gộp sẵn ở đầu).
+3. Chạy thử. Ổn rồi mới dán **Vòng 2**, rồi Vòng 3… theo thứ tự. Xong mỗi vòng thì lưu điểm khôi phục.
+4. **Phần B** là việc bạn tự làm: chuẩn bị tài khoản, nghiệm thu, đưa lên mạng.
+
+**Vấn đề:** công ty tôi là công ty dịch vụ về chăm sóc sức khỏe và đào tạo kiến thức dinh dưỡng chuẩn khoa học, chuyên chăm sóc các khách hàng mong muốn giảm cân và các khách hàng mong muốn học để nâng cao kiến thức dinh dưỡng chuẩn y khoa. tôi muốn bạn tạo ra một app quản trị cho công ty bao gồm nhiều hạng mục trong có báo cáo doanh thu tổng, báo cáo doanh thu của từng lớp, đội ngũ nhân sự công ty bao gồm Phòng Tuyển Sinh, Phòng Kế Toán, Phòng Bán Hàng, Phòng Hành Chính Nhân Sự, Phòng Giám Đốc, Phòng Marketting, Phòng Health Coach, Phòng Kích Sữa. Trong phòng bán hàng phụ trách về các khách hàng, khi Phòng Bán Hàng bán được khóa học hay khóa giảm cân cho khách hàng thì Phòng Bán Hàng sẽ cập nhật thông tin của khách hàng vào trong app. Kế tiếp, thông tin khách hàng sẽ được chuyển đổi theo đúng trạng thái khách hàng là gì và chuyển khách hàng theo đúng nhu cầu, ví dụ nếu khách hàng tham gia lớp giảm mỡ thì sẽ chuyển về lớp học giảm mỡ, khách hàng đăng ký lớp đào tạo dinh dưỡng thì sẽ được chuyển về các lớp đào tạo dinh dưỡng. Trong lớp giảm mỡ sẽ có Huấn luyện viên và Quản lý Huấn luyện viên, và ngược lại nếu khách hàng đăng ký các lớp học đào tạo dinh dưỡng thì sẽ được chuyển vào các lớp học, trong lớp học sẽ có các lớp và mỗi lớp sẽ có các khóa học khác nhau và Quản lý Phòng Tuyển Sinh trách nhiệm điều phối học viên đên đúng với lớp học đẵ đăng ký. Sau khi các khách hàng đã vào đúng hạng mục đã đăng ký rồi thì Phòng tuyển sinh sẽ đặt lịch các Viện để giảng dạy cho từng lớp, ở trong viện sẽ có nhiều bác sĩ trực thuộc nhiều nơi. Sau khi các bác sĩ được phân bổ thời gian cho từng lớp rồi thì học viên được đưa vào lớp để tới ngày học và điểm danh học viên trong quá trình học. Học viên khi được đựa vào các lớp học sẽ được cấp mã số học viên cho từng lớp, và mỗi lớp chỉ có khoảng 50 đến 100 học viên trở lại nên mã số học viên cũng chỉ từ 001 đến 100, và mã số được phép trùng nhưng lớp học và khóa học thì phải khác, tuyệt đối không được trùng lớp và trùng mã số học viên, thông tin và mã số học viên và lớp học phải có nút điều chỉnh mỗi khi tôi muốn chỉnh sửa thông tin theo ý. Sau khi học viên học ở các lớp xong sẽ có hàng mục làm bải kiểm tra để cấp giấy chứng nhận hoặc làm bài thi để cấp giấy chứng chỉ thì tôi muốn ở hạng mục này có tính năng điền điểm thi, và điểm thi đạt sẽ do phòng tuyển sinh nhập, với học viên nào làm bài đạt sẽ được cấp giấy chứng nhận hoặc giấy chứng chỉ hoặc cả giấy chứng nhận lẫn giấy chứng chỉ. Sau khi có giấy chứng nhận hoặc giấy chứng chỉ thì sẽ chuyển sang hạng mục là vận chuyển giấy về cho học viên theo địa chỉ mà học viên đã điền học hạng mục học viên. Ở hạng mục khách hàng khi đăng ký sẽ có người đóng đủ tiền và người đóng không đủ tiền, thì những ai chưa đóng đủ tiền vẫn cho phép học vào lớp để học và bên cạnh đó chuyển học ở trạng công nợ để đến thời hạn bộ phận đòi công nợ họ sẽ đòi học phí còn lại của học viên. tôi muốn đấu các hạng mục vào google apps script để mỗi lần tôi cần thì sẽ xuất file dạng excel ra và đấu dữ liệu vào supabase để lự trữ dữ liệu, quan trọng là tôi muốn khi tôi chỉnh sửa thông tin học viên hay bất cứ thông tin nào ở trên app thì bên google apps script và supabase tự động cập nhập, và ngược lại thông tin được chỉnh sửa trên google apps script và supabase sẽ được điều chỉnh ở trên app. Các thông tin phải được tự động và lưu lại liện tục tránh trường hợp khi tôi cập nhật điền thông tin khách hàng học viên xong và tắt app hoặc reset app thì toàn bộ thông tin biến mất. tất cả các hạng mục bạn phải tạo mã code để kết nối vào google apps script, bạn có thể chủ động đấu các dữ liệu vào trực tiếp. tôi muốn giao diện app sẽ làm màu hồng, có các hoa văn họa tiết di chuyển ở phía sau các chữ, khi người xem nhìn vào thấy đẹp và chuyên nghiệp. Đối với học viên nào đã đóng học phí đầy đủ rồi thì khi chuyển sang trạng thái học viên đưa vào lớp thì thông báo là đã hoàn tất học phí, ngược lại chưa đóng đủ thì ghi là chưa hoàn tất phí. trong mục "Danh mục lớp học" bao gồm Lơp Giảm Mỡ và Lớp Dinh. Tôi sẽ ví dụ sơ đồ cho bạn:
+1.	Tổng quan
+2.	Khách hàng
+3.	Danh mục lớp học
+4.	Lớp Giảm mỡ
+5.	Học viên giảm mỡ
+6.	Lớp đào tạo dinh dưỡng
+7.	Học viên đào tạo
+8.	Lịch học
+9.	Điểm danh
+10.	Kiểm tra và thi
+11.	Chứng chỉ/Chứng nhận
+12.	Giao nhận
+13.	Viện và Bác sĩ
+14.	Tài chính & Công nợ
+15.	Nhân sự
+16.	Phòng ban
++ Phòng Bán Hàng
++ Phòng Tuyển Sinh
++ Phòng Hành Chính Nhân Sự
++ Phòng Health Coach
++ Phòng Bán Hàng
++ Phòng Giám Đốc
++ Phòng Kích Sữa
+17.	Báo cáo
+18.	Xuất dữ liệ & Sync
+19.	Nhật ký hoạt động
+20.	Cài đặt hệ thống
+
+**Ý tưởng:** Hệ thống quản lý toàn bộ hoạt động tuyển sinh, lớp học, giảng viên, điểm danh và cấp chứng chỉ của Fresh & Fit.
+
+| Mục | Nội dung |
+|---|---|
+| Loại sản phẩm | App web |
+| Công cụ | Google AI Studio |
+| Lưu dữ liệu | Firebase |
+| API để sau | Google Drive API, Google Calendar API, GHN API |
+
+---
+
+## Phần A · Dán cho AI
+
+### Dán vào đâu (AI Studio)
+
+| Đầu ra | Dán vào |
+|---|---|
+| Prompt tổng | Ô nhập ở chế độ Build |
+| File luật | Đã gộp sẵn vào đầu Prompt tổng, không cần dán riêng |
+| Prompt từng vòng | Dán tiếp vào cùng khung chat Build |
+
+**15 phút đầu tiên:**
+
+1. Vào aistudio.google.com, mở chế độ Build
+2. Dán Prompt tổng (đã gộp sẵn file luật ở đầu)
+3. Khi AI Studio hỏi, bấm bật Firebase
+4. Chạy thử ở khung xem trước, ổn rồi dán Vòng 2
+
+**Cách làm mỗi vòng:**
+
+1. **Mở đúng app trong AI Studio:** Vào aistudio.google.com → Build → mở lại app đã tạo từ danh sách app của bạn. Đừng tạo app mới.
+2. **Dán prompt của vòng:** Bấm Copy ở vòng bên dưới, dán vào khung chat bên trái của app. Chờ AI làm xong.
+3. **Thử ở khung xem trước:** Làm theo Cách kiểm tra của vòng ở khung xem trước bên phải. Mở thử trên điện thoại nếu cần.
+4. **Tick và lưu bản:** Ổn rồi tick hoàn thành, đồng bộ lên GitHub hoặc tải bản ZIP.
+
+> Gemini (gemini.google.com) không phải AI Studio. Dán prompt vào Gemini chỉ nhận được code để đọc, không ra app chạy được. Hãy dán vào chế độ Build của AI Studio.
+
+### Prompt tổng (Vòng 1) · đã gộp file luật ở đầu
+
+````
+- DỰ ÁN: Fresh & Fit Academy Manager.
+- MỤC ĐÍCH: Xây dựng ứng dụng quản trị hoạt động tuyển sinh, đào tạo dinh dưỡng, dịch vụ giảm mỡ, học viên, lớp học, tài chính và chứng nhận của Fresh & Fit.
+- NGÔN NGỮ: Toàn bộ giao diện, thông báo, biểu mẫu, nút bấm, bảng dữ liệu và hướng dẫn phải sử dụng tiếng Việt có dấu.
+- CÔNG CỤ: Google AI Studio, chế độ Build.
+- CÔNG NGHỆ: React, TypeScript và Firebase.
+- NƠI LƯU DỮ LIỆU CHÍNH: Firebase Authentication và Cloud Firestore.
+- Không sử dụng dữ liệu giả làm dữ liệu thật.
+- Không lưu dữ liệu nghiệp vụ quan trọng chỉ trong bộ nhớ trình duyệt.
+- Không để dữ liệu biến mất khi tải lại trang, đóng ứng dụng hoặc đăng nhập từ thiết bị khác.
+- Không kết nối dịch vụ bên ngoài trong phiên bản 1.
+- Không tự ý thay đổi công nghệ lưu trữ đã thống nhất.
+- Không tự ý chuyển Firebase sang một hệ thống lưu trữ khác.
+- CẤU TRÚC THƯ MỤC ĐỀ XUẤT:
+  - src/components/: Thành phần giao diện dùng chung.
+  - src/layouts/: Bố cục chính, sidebar và header.
+  - src/pages/: Các màn hình chức năng.
+  - src/services/: Xử lý dữ liệu Firebase.
+  - src/firebase/: Cấu hình Firebase.
+  - src/hooks/: Các hook dùng chung.
+  - src/types/: Khai báo kiểu dữ liệu.
+  - src/utils/: Hàm xử lý và kiểm tra dữ liệu.
+  - src/constants/: Màu sắc, trạng thái và danh mục dùng chung.
+  - src/styles/: CSS và thiết kế giao diện.
+- CẤU TRÚC TAB CHÍNH:
+  - Tổng quan.
+  - Khách hàng.
+  - Danh mục lớp học.
+  - Lớp Giảm mỡ.
+  - Học viên giảm mỡ.
+  - Lớp đào tạo dinh dưỡng.
+  - Học viên đào tạo.
+  - Lịch học.
+  - Điểm danh.
+  - Kiểm tra và thi.
+  - Chứng chỉ/Chứng nhận.
+  - Giao nhận.
+  - Viện và Bác sĩ.
+  - Tài chính & Công nợ.
+  - Nhân sự.
+  - Phòng ban.
+  - Báo cáo.
+  - Xuất dữ liệu & Sync.
+  - Nhật ký hoạt động.
+  - Cài đặt hệ thống.
+- QUY TẮC ĐẶT TÊN:
+  - Tên Collection dùng tiếng Anh, chữ thường, số nhiều khi phù hợp.
+  - Tên trường dữ liệu dùng tiếng Anh không dấu, dạng snake_case.
+  - Tên biến và hàm dùng camelCase.
+  - ID của bản ghi phải duy nhất.
+  - Mã hiển thị theo quy ước KH, HV, LH, NV, DOC, INST, TT, CC.
+  - Mã học viên trong lớp từ 001 đến 100.
+- QUY TẮC PHÁT TRIỂN:
+  - Làm từng phần nhỏ, theo từng vòng.
+  - Không xây dựng tất cả module cùng một lúc.
+  - Không xóa hoặc viết lại phần đang chạy tốt.
+  - Không thay đổi cấu trúc dữ liệu đã thống nhất nếu chưa hỏi người dùng.
+  - Nếu cần thay đổi Collection hoặc trường dữ liệu, phải giải thích lý do và hỏi trước.
+  - Không tự ý đổi tên các module hoặc quy trình nghiệp vụ đã được duyệt.
+  - Không tạo nút bấm chỉ để trang trí. Nút phải có chức năng thật hoặc ghi rõ "Sắp có".
+  - Không tự ý tạo dữ liệu thật.
+  - Phải có thông báo đang tải, lưu thành công và lỗi.
+  - Sau mỗi phần phải báo đã làm gì, phần nào chưa làm và cách kiểm tra.
+- QUY TẮC DỮ LIỆU:
+  - Firebase là nguồn dữ liệu chính thức.
+  - Mỗi thao tác thêm hoặc sửa phải lưu vào Firestore.
+  - Chỉ thông báo lưu thành công sau khi Firebase xác nhận lưu thành công.
+  - Có kiểm tra dữ liệu trùng trước khi thêm mới.
+  - Có lịch sử chỉnh sửa các thông tin quan trọng.
+  - Không xóa vĩnh viễn giao dịch đã xác nhận.
+  - Không tính công nợ thành doanh thu đã thu.
+  - Không để hai học viên trùng mã trong cùng một lớp.
+  - Mỗi lớp tối đa 100 học viên.
+  - Phải xử lý an toàn khi nhiều nhân viên cùng cấp mã học viên.
+- QUY TẮC GIAO DIỆN:
+  - Giao diện tiếng Việt có dấu.
+  - Sử dụng tốt trên máy tính, máy tính bảng và điện thoại.
+  - Sidebar bên trái, header phía trên, nội dung chính ở giữa.
+  - Màu hồng pastel, trắng và hồng đào.
+  - Có họa tiết hoa lá chuyển động nhẹ phía sau nội dung.
+  - Không để họa tiết che chữ hoặc làm chậm ứng dụng.
+  - Sử dụng font Nunito.
+  - Giao diện nhất quán giữa tất cả các module.
+- BẢO MẬT:
+  - Bật Security Rules của Firestore, không để chế độ mở cho tất cả.
+  - Không cho phép người chưa đăng nhập truy cập dữ liệu nội bộ.
+  - Kiểm tra quyền ở cả giao diện và phía Firebase.
+  - Phân quyền theo tài khoản, vai trò và phòng ban.
+  - Không cho nhân viên tự cấp quyền Giám Đốc.
+  - Không cho phép tự ý chỉnh sửa giao dịch đã xác nhận.
+  - Không lưu thông tin nhạy cảm không cần thiết trong nhật ký.
+- SAU MỖI VÒNG:
+  - Báo rõ những gì đã hoàn thành.
+  - Báo rõ những gì chưa thực hiện.
+  - Chỉ cách kiểm tra từng chức năng.
+  - Chờ người dùng kiểm tra và xác nhận trước khi chuyển sang vòng tiếp theo.
+
+---
+
+Bạn là chuyên gia thiết kế sản phẩm phần mềm, kiến trúc sư hệ thống và lập trình viên Full-stack chuyên xây dựng ứng dụng quản trị doanh nghiệp bằng Google AI Studio.
+
+Hãy xây dựng ứng dụng Fresh & Fit Academy Manager theo đúng đặc tả dưới đây.
+
+### MỤC TIÊU ỨNG DỤNG
+
+Xây dựng một ứng dụng web quản trị toàn diện cho Công Ty TNHH Dịch Vụ Tư Vấn Sức Khỏe Fresh And Fit.
+
+Công ty hoạt động trong lĩnh vực chăm sóc sức khỏe, giảm mỡ và đào tạo kiến thức dinh dưỡng chuẩn khoa học.
+
+Ứng dụng phải quản lý xuyên suốt quy trình:
+
+Khách hàng → Đăng ký dịch vụ/khóa học → Học viên → Phân lớp → Lịch học → Điểm danh → Kiểm tra và thi → Cấp chứng nhận/chứng chỉ → Giao nhận → Theo dõi tài chính và công nợ.
+
+Tất cả các module phải có khả năng liên kết dữ liệu với nhau.
+
+### NGƯỜI DÙNG VÀ VAI TRÒ
+
+Có 8 nhóm phòng ban:
+
+- Phòng Giám Đốc.
+- Phòng Bán Hàng.
+- Phòng Tuyển Sinh.
+- Phòng Kế Toán.
+- Phòng Hành Chính Nhân Sự.
+- Phòng Marketing.
+- Phòng Health Coach.
+- Phòng Kích Sữa.
+
+Mỗi nhân viên có tài khoản riêng.
+
+Quyền truy cập được phân theo vai trò và phòng ban.
+
+Giám Đốc được xem toàn bộ báo cáo và quản lý hệ thống.
+
+### DỮ LIỆU VÀ CẤU TRÚC FIREBASE
+
+Sử dụng Firebase Authentication và Cloud Firestore.
+
+Tạo các Collection sau. Giữ nguyên tên trường tiếng Anh và kiểu dữ liệu đã thống nhất.
+
+#### Collection: users
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| user_id | string | Mã tài khoản |
+| full_name | string | Họ tên |
+| email | string | Email |
+| phone | string | Điện thoại |
+| role | string | Vai trò |
+| department_id | string | Phòng ban |
+| status | string | Trạng thái |
+| created_at | timestamp | Ngày tạo |
+| updated_at | timestamp | Ngày sửa |
+
+#### Collection: departments
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| department_id | string | Mã phòng ban |
+| department_name | string | Tên phòng |
+| description | string | Mô tả |
+| manager_id | string | Quản lý |
+| status | string | Trạng thái |
+
+#### Collection: employees
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| employee_id | string | Mã nhân sự |
+| full_name | string | Họ tên |
+| phone | string | Điện thoại |
+| email | string | Email |
+| department_id | string | Phòng ban |
+| position | string | Chức vụ |
+| manager_id | string | Quản lý trực tiếp |
+| start_date | timestamp | Ngày bắt đầu |
+| status | string | Trạng thái |
+
+#### Collection: customers
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| customer_id | string | Mã khách hàng |
+| full_name | string | Họ tên |
+| phone | string | Điện thoại |
+| email | string | Email |
+| gender | string | Giới tính |
+| date_of_birth | timestamp | Ngày sinh |
+| address | string | Địa chỉ |
+| service_type | string | weight_loss hoặc nutrition |
+| course_id | string | Khóa học |
+| customer_status | string | Trạng thái khách hàng |
+| sales_employee_id | string | Nhân viên bán hàng |
+| note | string | Ghi chú |
+| created_at | timestamp | Ngày tạo |
+| updated_at | timestamp | Ngày sửa |
+
+#### Collection: courses
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| course_id | string | Mã khóa học |
+| course_name | string | Tên khóa học |
+| category | string | nutrition hoặc weight_loss |
+| tuition_fee | number | Học phí |
+| duration | string | Thời lượng |
+| description | string | Mô tả |
+| status | string | Trạng thái |
+
+#### Collection: classes
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| class_id | string | Mã lớp |
+| class_name | string | Tên lớp |
+| class_type | string | Nhóm lớp |
+| course_id | string | Khóa học |
+| class_code | string | Mã hiển thị |
+| start_date | timestamp | Ngày bắt đầu |
+| end_date | timestamp | Ngày kết thúc |
+| max_students | number | Sĩ số tối đa |
+| institute_id | string | Viện |
+| manager_id | string | Quản lý lớp |
+| coach_id | string | Huấn luyện viên |
+| class_status | string | Trạng thái |
+| created_at | timestamp | Ngày tạo |
+
+#### Collection: enrollments
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| enrollment_id | string | Mã đăng ký |
+| student_id | string | Mã hồ sơ học viên |
+| customer_id | string | Khách hàng ban đầu |
+| class_id | string | Mã lớp |
+| course_id | string | Khóa học |
+| student_code | string | Mã học viên 001–100 |
+| tuition_fee | number | Học phí |
+| paid_amount | number | Đã thanh toán |
+| remaining_amount | number | Còn phải thanh toán |
+| payment_status | string | paid, partial, unpaid |
+| learning_status | string | Trạng thái học |
+| enrolled_at | timestamp | Ngày đăng ký |
+| note | string | Ghi chú |
+
+#### Collection: institutes
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| institute_id | string | Mã viện |
+| institute_name | string | Tên viện |
+| address | string | Địa chỉ |
+| phone | string | Điện thoại |
+| contact_person | string | Người liên hệ |
+| status | string | Trạng thái |
+
+#### Collection: doctors
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| doctor_id | string | Mã bác sĩ |
+| full_name | string | Họ tên |
+| institute_id | string | Viện trực thuộc |
+| specialty | string | Chuyên môn |
+| phone | string | Điện thoại |
+| email | string | Email |
+| status | string | Trạng thái |
+
+#### Collection: schedules
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| schedule_id | string | Mã lịch |
+| class_id | string | Lớp |
+| institute_id | string | Viện |
+| doctor_id | string | Bác sĩ |
+| instructor_id | string | Giảng viên |
+| session_name | string | Tên buổi |
+| study_date | timestamp | Ngày học |
+| start_time | string | Giờ bắt đầu |
+| end_time | string | Giờ kết thúc |
+| study_location | string | Địa điểm |
+| schedule_status | string | Trạng thái |
+
+#### Collection: attendance
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| attendance_id | string | Mã điểm danh |
+| schedule_id | string | Buổi học |
+| class_id | string | Lớp |
+| enrollment_id | string | Đăng ký |
+| student_code | string | Mã học viên |
+| attendance_status | string | present, absent, late |
+| note | string | Ghi chú |
+| marked_by | string | Người điểm danh |
+| marked_at | timestamp | Thời điểm |
+
+#### Collection: assessments
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| assessment_id | string | Mã bài thi |
+| class_id | string | Lớp |
+| assessment_name | string | Tên bài |
+| assessment_type | string | Loại kiểm tra |
+| passing_score | number | Điểm đạt |
+| max_score | number | Điểm tối đa |
+| certificate_type | string | Loại giấy được cấp |
+| exam_date | timestamp | Ngày thi |
+| status | string | Trạng thái |
+
+#### Collection: assessment_results
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| result_id | string | Mã kết quả |
+| assessment_id | string | Bài thi |
+| enrollment_id | string | Học viên |
+| student_code | string | Mã học viên |
+| score | number | Điểm |
+| result_status | string | passed hoặc failed |
+| entered_by | string | Người nhập |
+| entered_at | timestamp | Ngày nhập |
+| note | string | Ghi chú |
+
+#### Collection: credentials
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| credential_id | string | Mã giấy tờ |
+| enrollment_id | string | Đăng ký |
+| student_id | string | Học viên |
+| credential_type | string | certificate hoặc diploma |
+| credential_number | string | Số giấy |
+| issue_date | timestamp | Ngày cấp |
+| issue_status | string | Trạng thái |
+| file_reference | string | Để dành cho phiên bản sau |
+| created_by | string | Người tạo |
+
+#### Collection: shipments
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| shipment_id | string | Mã giao nhận |
+| credential_id | string | Giấy tờ |
+| student_id | string | Học viên |
+| recipient_name | string | Người nhận |
+| recipient_phone | string | Điện thoại |
+| delivery_address | string | Địa chỉ |
+| shipping_provider | string | Đơn vị vận chuyển |
+| tracking_number | string | Mã vận đơn |
+| shipping_status | string | Trạng thái |
+| sent_at | timestamp | Ngày gửi |
+| delivered_at | timestamp | Ngày nhận |
+| delivery_note | string | Ghi chú |
+
+#### Collection: payment_transactions
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| transaction_id | string | Mã giao dịch |
+| enrollment_id | string | Đăng ký |
+| student_id | string | Học viên |
+| class_id | string | Lớp |
+| amount | number | Số tiền |
+| payment_method | string | Phương thức |
+| payment_date | timestamp | Ngày thanh toán |
+| reference_code | string | Mã tham chiếu |
+| payment_status | string | Trạng thái |
+| created_by | string | Người tạo |
+| confirmed_by | string | Người xác nhận |
+| note | string | Ghi chú |
+
+#### Collection: payment_reminders
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| reminder_id | string | Mã nhắc |
+| enrollment_id | string | Đăng ký |
+| remaining_amount | number | Còn nợ |
+| due_date | timestamp | Ngày đến hạn |
+| reminder_status | string | Trạng thái nhắc |
+| last_reminder_at | timestamp | Lần nhắc gần nhất |
+| message_status | string | Để dành cho phiên bản sau |
+
+#### Collection: audit_logs
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| log_id | string | Mã nhật ký |
+| user_id | string | Người thao tác |
+| action | string | Hành động |
+| collection_name | string | Nhóm dữ liệu |
+| record_id | string | Mã bản ghi |
+| old_data | map | Dữ liệu cũ |
+| new_data | map | Dữ liệu mới |
+| created_at | timestamp | Thời điểm |
+
+#### Collection: system_settings
+
+| Trường | Kiểu | Ghi chú |
+|---|---|---|
+| setting_id | string | Mã cài đặt |
+| setting_name | string | Tên cài đặt |
+| setting_value | map | Giá trị |
+| description | string | Mô tả |
+| updated_by | string | Người sửa |
+| updated_at | timestamp | Thời gian sửa |
+
+### QUAN HỆ DỮ LIỆU
+
+- Một khách hàng có thể đăng ký nhiều khóa học.
+- Một khóa học có thể mở nhiều lớp.
+- Một lớp có nhiều học viên.
+- Một học viên có thể có nhiều lượt đăng ký.
+- Một lượt đăng ký có nhiều giao dịch thanh toán.
+- Một lớp có nhiều buổi học.
+- Một Viện có nhiều Bác sĩ.
+- Một buổi học có nhiều lượt điểm danh.
+- Một lớp có thể có nhiều bài kiểm tra.
+- Một học viên có thể nhận chứng nhận, chứng chỉ hoặc cả hai.
+- Một giấy tờ có thể có hồ sơ giao nhận tương ứng.
+- Các thao tác quan trọng phải được ghi nhận trong audit_logs.
+
+### DANH SÁCH MÀN HÌNH
+
+Tạo đầy đủ 20 màn hình:
+
+- Tổng quan.
+- Khách hàng.
+- Danh mục lớp học.
+- Lớp Giảm mỡ.
+- Học viên giảm mỡ.
+- Lớp đào tạo dinh dưỡng.
+- Học viên đào tạo.
+- Lịch học.
+- Điểm danh.
+- Kiểm tra và thi.
+- Chứng chỉ/Chứng nhận.
+- Giao nhận.
+- Viện và Bác sĩ.
+- Tài chính & Công nợ.
+- Nhân sự.
+- Phòng ban.
+- Báo cáo.
+- Xuất dữ liệu & Sync.
+- Nhật ký hoạt động.
+- Cài đặt hệ thống.
+
+Tất cả màn hình phải có trong thanh điều hướng.
+
+Các màn hình chưa triển khai chức năng trong vòng đầu phải hiển thị nhãn "Sắp có".
+
+### LOGIC CHÍNH
+
+- Bán Hàng nhập khách hàng.
+- Khách hàng được phân loại theo nhu cầu.
+- Nhóm Giảm mỡ chuyển đến module Health Coach.
+- Nhóm Dinh dưỡng chuyển đến module đào tạo.
+- Tuyển Sinh phân học viên vào lớp.
+- Mã học viên được cấp từ 001 đến 100 theo từng lớp.
+- Cho phép mã học viên trùng giữa các lớp khác nhau.
+- Không cho trùng mã trong cùng lớp.
+- Không cho lớp có quá 100 học viên.
+- Có nút sửa thông tin lớp và mã học viên theo quyền.
+- Phân công Viện, Bác sĩ và giảng viên.
+- Tạo lịch học.
+- Điểm danh từng buổi.
+- Nhập điểm thi và xác định đạt hoặc không đạt.
+- Cấp chứng nhận, chứng chỉ hoặc cả hai.
+- Chuyển hồ sơ giấy tờ sang giao nhận.
+- Theo dõi học phí và công nợ.
+- Học viên chưa đóng đủ vẫn được vào lớp.
+- Hiển thị trạng thái Đã hoàn tất học phí hoặc Chưa hoàn tất học phí.
+- Tính doanh thu dựa trên giao dịch đã xác nhận.
+- Có báo cáo doanh thu tổng và doanh thu theo từng lớp.
+
+### PHONG CÁCH GIAO DIỆN CHUNG
+
+Tên giao diện: FRESH & FIT PINK PREMIUM.
+
+Sử dụng đúng các mã màu sau:
+
+- Nền chính: #FFF7F8.
+- Nền phụ: #FCE7EF.
+- Thẻ nội dung: #FFFFFF.
+- Chữ chính: #3A1F27.
+- Chữ phụ: #8A6670.
+- Nút chính: #E85D75.
+- Màu nhấn: #F4A261.
+- Thành công: #16A34A.
+- Cảnh báo: #D97706.
+- Lỗi: #DC2626.
+- Viền: #F3DDE4.
+
+Font chữ: Nunito.
+
+Yêu cầu:
+- Sidebar bên trái.
+- Header phía trên.
+- Nội dung chính ở giữa.
+- Thẻ bo góc, bóng đổ nhẹ.
+- Nút bấm rõ ràng.
+- Bảng dữ liệu chuyên nghiệp.
+- Có biểu đồ doanh thu.
+- Có họa tiết hoa lá chuyển động nhẹ phía sau nội dung.
+- Không che chữ.
+- Không gây chậm ứng dụng.
+- Hiển thị tốt trên máy tính và điện thoại.
+
+BẮT BUỘC tạo một file cấu hình màu sắc dùng chung, ví dụ src/constants/theme.ts hoặc file CSS variables.
+
+Không viết màu trực tiếp rải rác trong từng màn hình.
+
+Khi thay đổi màu trong file cấu hình chung, toàn bộ ứng dụng phải tự động đổi theo.
+
+### QUY TẮC BẮT BUỘC
+
+- Không tự ý bỏ bất kỳ module nào trong danh sách.
+- Không tự ý thay đổi cấu trúc Collection và tên trường đã thống nhất.
+- Không xóa hoặc viết lại phần đang chạy tốt.
+- Không sử dụng dữ liệu trình duyệt làm nơi lưu chính.
+- Phải lưu dữ liệu vào Firebase.
+- Phải kiểm tra dữ liệu trước khi lưu.
+- Phải có trạng thái đang tải, lỗi và lưu thành công.
+- Phải có chức năng tìm kiếm, lọc và chỉnh sửa dữ liệu.
+- Phải có nhật ký hoạt động.
+- Không cho phép hai học viên trùng mã trong cùng lớp.
+- Không cho phép lớp có quá 100 học viên.
+- Không cho phép nhân viên xem dữ liệu ngoài quyền được cấp.
+- Bật Security Rules của Firestore, không để chế độ mở cho tất cả.
+- Không cấp chứng nhận khi học viên chưa đạt.
+- Không ghi nhận công nợ thành doanh thu đã thu.
+- Không cho phép xóa vĩnh viễn giao dịch đã xác nhận.
+- Không làm thay đổi dữ liệu đang có khi nâng cấp tính năng.
+- Không triển khai các module ngoài phạm vi của vòng hiện tại.
+
+### VIỆC BÂY GIỜ: CHỈ LÀM VÒNG 1
+
+Chỉ thực hiện các công việc sau:
+
+**A. Dựng khung ứng dụng**
+
+- Tạo cấu trúc dự án React và TypeScript.
+- Tạo bố cục tổng thể.
+- Tạo sidebar và header.
+- Tạo thanh điều hướng đến đầy đủ 20 màn hình.
+- Tạo giao diện tổng quan.
+- Các màn hình chưa có chức năng hiển thị "Sắp có".
+- Tạo giao diện đăng nhập nếu đã có thể cấu hình xác thực.
+- Tạo trạng thái tài khoản và vai trò mẫu để kiểm tra giao diện nếu chưa hoàn thiện đăng nhập thật.
+
+**B. Dựng phong cách chung**
+
+- Áp dụng toàn bộ màu sắc đã quy định.
+- Sử dụng font Nunito.
+- Tạo thẻ, bảng, nút, ô nhập liệu và nhãn trạng thái dùng chung.
+- Tạo hoa văn chuyển động nhẹ phía sau nội dung.
+- Đảm bảo giao diện tương thích điện thoại.
+- Gom toàn bộ màu sắc vào một nơi dùng chung.
+
+**C. Chuẩn bị dữ liệu**
+
+- Kết nối Firebase theo cấu trúc dự án.
+- Tạo file cấu hình Firebase riêng.
+- Chuẩn bị cấu trúc 17 Collection đã mô tả.
+- Khởi tạo dữ liệu mẫu cho phòng ban, khóa học, lớp học, Viện, Bác sĩ và nhân sự.
+- Tạo một số khách hàng và học viên mẫu để kiểm tra giao diện.
+- Dữ liệu mẫu phải được đánh dấu rõ là dữ liệu thử nghiệm.
+- Không tự ý tạo dữ liệu khách hàng thật.
+- Không triển khai nghiệp vụ phức tạp trong vòng này.
+- Không triển khai tự động phân lớp, điểm danh, tính công nợ hoặc cấp chứng nhận trong vòng này.
+
+**D. YÊU CẦU KHI HOÀN THÀNH VÒNG 1**
+
+Hãy tự kiểm tra:
+
+- Sidebar có đủ 20 module không?
+- Nhấn từng module có chuyển đúng màn hình không?
+- Màn hình chưa làm có hiển thị "Sắp có" không?
+- Giao diện có đúng màu hồng Fresh & Fit không?
+- Có hiển thị tốt trên điện thoại không?
+- Các màu có được quản lý tập trung không?
+- Firebase đã được cấu hình đúng chưa?
+- Các cấu trúc dữ liệu đã được chuẩn bị chưa?
+- Có lỗi nghiêm trọng khi chạy ứng dụng không?
+
+Sau khi hoàn thành, hãy trả lời bằng tiếng Việt:
+
+- Đã hoàn thành những gì.
+- Những phần nào chưa làm.
+- Firebase đã kết nối hay chưa.
+- Có những màn hình nào đang hoạt động.
+- Hướng dẫn từng thao tác để tôi tự kiểm tra.
+- Những thông tin nào tôi cần cung cấp thêm.
+
+KHÔNG tự chuyển sang vòng 2.
+
+Hãy chỉ hoàn thành VÒNG 1, kiểm tra và chờ tôi xác nhận trước khi tiếp tục.
+````
+
+### Vòng 2: Vòng 2 – Khách hàng và tài chính
+
+````
+Hãy đọc lại toàn bộ FILE_LUAT và PROMPT_TONG đã thống nhất trong dự án Fresh & Fit Academy Manager.
+
+Chỉ thực hiện Vòng 2. Không xây dựng lại ứng dụng, không thay đổi cấu trúc dữ liệu đã duyệt và không làm ảnh hưởng các màn hình đang chạy tốt.
+
+**MÀN HÌNH: KHÁCH HÀNG**
+
+Hoàn thiện giao diện và chức năng:
+- Danh sách khách hàng, mã khách hàng, họ tên, số điện thoại, email.
+- Địa chỉ, giới tính, ngày sinh.
+- Dịch vụ đăng ký: Giảm mỡ hoặc Đào tạo dinh dưỡng.
+- Khóa học đăng ký, nhân viên Bán Hàng phụ trách.
+- Trạng thái khách hàng: Mới, Đã tư vấn, Đã đăng ký, Đang học, Hoàn thành.
+- Nút Thêm khách hàng, Chỉnh sửa, Xem chi tiết.
+- Tìm kiếm theo tên, số điện thoại và mã khách hàng.
+- Lọc theo dịch vụ, khóa học, trạng thái và nhân viên phụ trách.
+- Khi khách hàng đăng ký, lưu thông tin và chuẩn bị liên kết sang nhóm học viên tương ứng.
+- Kiểm tra thông tin trùng trước khi tạo mới.
+
+**MÀN HÌNH: TÀI CHÍNH & CÔNG NỢ**
+
+Hoàn thiện:
+- Tổng học phí phải thu.
+- Tổng tiền đã thu.
+- Tổng tiền còn nợ.
+- Danh sách học viên chưa thanh toán và thanh toán một phần.
+- Chi tiết học phí từng học viên, từng lớp.
+- Nút Ghi nhận thanh toán.
+- Trường số tiền thu, ngày thu, phương thức thanh toán, người thu và ghi chú.
+- Trạng thái: Đã hoàn tất học phí, Chưa hoàn tất học phí.
+- Ngày hẹn thanh toán và danh sách công nợ đến hạn.
+- Cho phép học viên chưa đóng đủ tiền vẫn tham gia lớp.
+
+**YÊU CẦU DỮ LIỆU**
+
+- Ghi dữ liệu trực tiếp vào Firebase Firestore.
+- Dữ liệu mẫu phải được lưu thật trong Firebase.
+- Không dùng dữ liệu giả chỉ hiển thị trên giao diện.
+- Khi sửa khách hàng hoặc ghi nhận thanh toán, phải cập nhật dữ liệu liên quan.
+- Không tính khoản chưa thu vào doanh thu thực tế.
+- Ghi nhật ký các thao tác quan trọng.
+
+**GIAO DIỆN**
+
+Dùng đúng bộ màu Fresh & Fit Pink Premium đã duyệt. Có bảng dữ liệu, thẻ thống kê, biểu mẫu nhập liệu và thông báo trạng thái. Trên điện thoại, bảng phải chuyển thành thẻ hoặc có thể cuộn ngang.
+
+Chỉ làm hai màn hình này. Không tự ý triển khai module khác.
+
+Sau khi hoàn thành, báo rõ:
+- Đã làm những chức năng nào.
+- Chức năng nào chưa làm.
+- Cách kiểm tra lưu dữ liệu và chỉnh sửa.
+- Kết quả kiểm tra trên điện thoại.
+````
+
+**Cách kiểm tra:**
+
+- Thêm một khách hàng đăng ký khóa Giảm mỡ, tải lại trang và kiểm tra khách hàng vẫn còn.
+- Tạo một học viên thanh toán 50%, kiểm tra số tiền còn nợ và trạng thái Chưa hoàn tất học phí.
+- Thêm giao dịch thanh toán phần còn lại, kiểm tra trạng thái chuyển thành Đã hoàn tất học phí.
+- Kiểm tra trên điện thoại; sau khi đạt yêu cầu, đồng bộ mã nguồn lên GitHub hoặc tải bản ZIP dự phòng.
+
+### Vòng 3: Vòng 3 – Quản lý lớp Giảm mỡ
+
+````
+Hãy đọc lại FILE_LUAT, PROMPT_TONG và các phần đã hoàn thành. Chỉ thực hiện Vòng 3, không viết lại phần đang chạy tốt.
+
+**MÀN HÌNH: DANH MỤC LỚP HỌC**
+
+Thiết kế hai khu vực rõ ràng:
+- Lớp Giảm Mỡ.
+- Lớp Đào tạo Dinh dưỡng.
+
+Mỗi khu vực có biểu tượng, số lượng lớp và nút truy cập danh sách lớp. Khi chọn từng khu vực, điều hướng đến đúng màn hình quản lý.
+
+**MÀN HÌNH: LỚP GIẢM MỠ**
+
+Các thành phần:
+- Danh sách các lớp Giảm mỡ.
+- Mã lớp, tên lớp, khóa học, ngày bắt đầu, ngày kết thúc.
+- Quản lý Huấn luyện viên.
+- Danh sách Huấn luyện viên.
+- Sĩ số học viên.
+- Trạng thái lớp: Chuẩn bị, Đang hoạt động, Hoàn thành, Tạm dừng.
+- Nút Thêm lớp, Chỉnh sửa, Xem chi tiết.
+- Bộ lọc theo khóa học, Huấn luyện viên và trạng thái.
+- Hiển thị số lượng học viên hiện tại trên tổng 100 người.
+- Cảnh báo khi lớp gần đầy hoặc đã đầy.
+
+**LOGIC**
+
+- Mỗi lớp liên kết với một khóa học.
+- Lớp Giảm mỡ chỉ nhận học viên thuộc nhóm dịch vụ Giảm mỡ.
+- Không cho thêm học viên thứ 101.
+- Không cho phép trùng mã lớp.
+- Cho phép chỉnh sửa thông tin lớp khi người dùng có quyền.
+- Không xóa dữ liệu học viên khi lớp chuyển sang trạng thái hoàn thành.
+- Lưu tất cả thay đổi vào Firestore.
+
+**YÊU CẦU**
+
+Không tạo danh sách lớp chỉ bằng dữ liệu hiển thị tạm thời. Dùng dữ liệu mẫu được lưu trong Firebase. Có đầy đủ trạng thái chưa có dữ liệu, đang tải và lỗi.
+
+Sau khi làm xong, báo những chức năng đã hoàn thành và cách kiểm tra.
+````
+
+**Cách kiểm tra:**
+
+- Mở Danh mục lớp học, kiểm tra có đủ hai nhóm Giảm Mỡ và Đào tạo Dinh dưỡng.
+- Tạo lớp Giảm mỡ, thêm Huấn luyện viên, sửa tên lớp và kiểm tra dữ liệu được lưu.
+- Kiểm tra cảnh báo sĩ số và giới hạn 100 học viên.
+- Kiểm tra giao diện trên điện thoại, sau đó đồng bộ GitHub hoặc tải bản ZIP.
+
+### Vòng 4: Vòng 4 – Học viên giảm mỡ và lớp dinh dưỡng
+
+````
+Hãy đọc lại FILE_LUAT và PROMPT_TONG. Chỉ triển khai hai màn hình dưới đây. Giữ nguyên các chức năng đã hoàn thành.
+
+**MÀN HÌNH: HỌC VIÊN GIẢM MỠ**
+
+Các thành phần:
+- Danh sách học viên giảm mỡ.
+- Mã học viên, họ tên, số điện thoại, dịch vụ đăng ký.
+- Huấn luyện viên phụ trách.
+- Quản lý Huấn luyện viên.
+- Ngày bắt đầu, ngày kết thúc chương trình.
+- Trạng thái học viên và tiến độ chương trình.
+- Tình trạng học phí.
+- Nút Thêm, Chỉnh sửa, Xem chi tiết.
+- Tìm kiếm và lọc theo Huấn luyện viên, trạng thái.
+
+**MÀN HÌNH: LỚP ĐÀO TẠO DINH DƯỠNG**
+
+Các thành phần:
+- Danh sách khóa học dinh dưỡng.
+- Danh sách lớp thuộc từng khóa học.
+- Mã lớp, tên lớp, khóa học, sĩ số.
+- Ngày khai giảng, ngày kết thúc.
+- Viện phụ trách và giảng viên dự kiến.
+- Quản lý Tuyển Sinh phụ trách.
+- Trạng thái lớp.
+- Nút Thêm lớp, Chỉnh sửa, Xem chi tiết.
+- Tìm kiếm và lọc theo khóa học, mã lớp và trạng thái.
+
+**LOGIC BẮT BUỘC**
+
+- Khách hàng đăng ký Giảm mỡ được liên kết với Học viên giảm mỡ.
+- Khách hàng đăng ký Đào tạo dinh dưỡng được liên kết với nhóm học viên đào tạo.
+- Không tạo trùng hồ sơ học viên từ cùng một đăng ký.
+- Mỗi học viên có mã hồ sơ riêng.
+- Việc đưa học viên vào lớp phải thực hiện tại bước phân lớp.
+- Thông tin học phí phải lấy từ dữ liệu tài chính đã lưu.
+- Cho phép chỉnh sửa thông tin khi có quyền.
+- Lưu lịch sử chuyển đổi và chỉnh sửa quan trọng.
+
+Dữ liệu phải liên kết với Firebase, không tạo dữ liệu độc lập giữa các màn hình.
+
+Hoàn thành xong phải báo rõ những chức năng đã làm và cách kiểm tra.
+````
+
+**Cách kiểm tra:**
+
+- Đăng ký một khách hàng Giảm mỡ, kiểm tra hồ sơ xuất hiện đúng trong Học viên giảm mỡ.
+- Đăng ký một khách hàng khóa Dinh dưỡng, kiểm tra được phân loại đúng nhóm đào tạo.
+- Chỉnh sửa thông tin học viên, tải lại ứng dụng và kiểm tra dữ liệu không bị mất.
+- Kiểm tra hai màn hình trên điện thoại, sau đó đồng bộ GitHub hoặc tải bản ZIP.
+
+### Vòng 5: Vòng 5 – Phân lớp và lịch học
+
+````
+Hãy đọc lại FILE_LUAT, PROMPT_TONG và các vòng đã hoàn thành. Chỉ triển khai các chức năng trong phạm vi vòng này.
+
+**MÀN HÌNH: HỌC VIÊN ĐÀO TẠO**
+
+Các thành phần:
+- Danh sách học viên.
+- Mã hồ sơ học viên, họ tên, số điện thoại.
+- Khóa học đăng ký, lớp học.
+- Mã học viên trong lớp.
+- Học phí, đã thanh toán, còn nợ.
+- Trạng thái học phí.
+- Trạng thái học tập.
+- Nút Thêm vào lớp, Chỉnh sửa, Chuyển lớp, Xem chi tiết.
+- Tìm kiếm và lọc theo lớp, khóa học, trạng thái học phí.
+
+**QUY TẮC CẤP MÃ**
+
+- Tự động cấp mã từ 001 đến 100 cho từng lớp.
+- Không trùng mã trong cùng một lớp.
+- Được phép trùng mã ở hai lớp khác nhau.
+- Mỗi lớp tối đa 100 học viên.
+- Cho phép chỉnh sửa mã thủ công nếu người dùng có quyền.
+- Khi chuyển lớp phải kiểm tra mã trùng tại lớp mới.
+- Lưu lịch sử lớp cũ và lớp mới.
+- Xử lý cấp mã an toàn khi nhiều nhân viên cùng thao tác.
+
+Khi thêm học viên vào lớp:
+- Đã đóng đủ: Hiển thị nhãn xanh "Đã hoàn tất học phí".
+- Chưa đóng đủ: Hiển thị nhãn cam "Chưa hoàn tất học phí".
+- Không chặn quyền tham gia lớp vì học viên còn công nợ.
+
+**MÀN HÌNH: VIỆN VÀ BÁC SĨ**
+
+Các thành phần:
+- Danh sách Viện.
+- Tên Viện, địa chỉ, điện thoại, người liên hệ.
+- Danh sách Bác sĩ trực thuộc từng Viện.
+- Họ tên Bác sĩ, chuyên môn, số điện thoại.
+- Trạng thái hoạt động.
+- Nút Thêm, Chỉnh sửa, Xem chi tiết.
+- Cho phép một Viện quản lý nhiều Bác sĩ.
+
+**MÀN HÌNH: LỊCH HỌC**
+
+Các thành phần:
+- Lịch theo ngày và theo tháng.
+- Danh sách lịch học theo lớp.
+- Tên lớp, khóa học, ngày học, giờ bắt đầu, giờ kết thúc.
+- Viện, Bác sĩ và giảng viên phụ trách.
+- Nội dung buổi học.
+- Trạng thái lịch học.
+- Nút Thêm lịch, Chỉnh sửa, Xem chi tiết.
+- Cảnh báo trùng lịch Bác sĩ hoặc lớp học.
+
+**LOGIC**
+
+Lịch học phải liên kết đúng lớp, Viện và Bác sĩ. Chỉ hiển thị danh sách học viên thuộc lớp đã chọn.
+````
+
+**Cách kiểm tra:**
+
+- Thêm học viên vào một lớp, kiểm tra hệ thống tự cấp mã 001 và trạng thái học phí chính xác.
+- Thêm hai lớp khác nhau, kiểm tra mã 001 được phép xuất hiện ở cả hai lớp.
+- Tạo Viện, thêm Bác sĩ và xếp lịch cho một lớp; kiểm tra lịch hiển thị đúng.
+- Kiểm tra biểu mẫu và lịch trên điện thoại, sau đó đồng bộ GitHub hoặc tải bản ZIP.
+
+### Vòng 6: Vòng 6 – Điểm danh và kết quả thi
+
+````
+Hãy đọc lại FILE_LUAT và PROMPT_TONG. Chỉ triển khai hai màn hình dưới đây. Không thay đổi dữ liệu của các vòng trước nếu chưa hỏi.
+
+**MÀN HÌNH: ĐIỂM DANH**
+
+Các thành phần:
+- Chọn lớp học.
+- Chọn buổi học và ngày học.
+- Danh sách học viên thuộc lớp.
+- Mã học viên trong lớp.
+- Họ tên và số điện thoại.
+- Trạng thái điểm danh: Có mặt, Vắng, Đi muộn, Có phép.
+- Nút Điểm danh hàng loạt.
+- Nút Lưu điểm danh.
+- Bộ lọc theo lớp, ngày và trạng thái.
+- Lịch sử điểm danh của từng học viên.
+
+Logic:
+- Chỉ hiển thị học viên thuộc lớp được chọn.
+- Không tạo hai bản ghi điểm danh cho cùng học viên trong cùng buổi học.
+- Cho phép chỉnh sửa điểm danh khi có quyền.
+- Lưu người thực hiện và thời gian cập nhật.
+- Khi lưu phải cập nhật Firestore thành công mới thông báo hoàn tất.
+
+**MÀN HÌNH: KIỂM TRA VÀ THI**
+
+Các thành phần:
+- Danh sách lớp và khóa học.
+- Danh sách học viên đủ điều kiện kiểm tra.
+- Loại đánh giá: Bài kiểm tra cấp chứng nhận, Bài thi cấp chứng chỉ.
+- Họ tên và mã học viên.
+- Điểm thi.
+- Điểm đạt yêu cầu.
+- Kết quả: Đạt hoặc Không đạt.
+- Người nhập điểm.
+- Ngày nhập điểm.
+- Nút Nhập điểm, Chỉnh sửa, Xác nhận kết quả.
+
+Logic:
+- Phòng Tuyển Sinh được phân quyền nhập điểm.
+- Điểm đạt được cấu hình theo từng khóa học hoặc kỳ thi.
+- Không tự đặt điểm đạt khi chưa được công ty xác nhận.
+- Không cho nhập điểm ngoài thang điểm quy định.
+- Chỉ xác nhận kết quả sau khi người có quyền kiểm tra.
+- Kết quả phải liên kết với học viên và lớp học.
+- Không tự cấp giấy khi chưa có kết quả đạt được xác nhận.
+
+Có đầy đủ trạng thái chưa có dữ liệu, đang tải và lỗi. Trên điện thoại, biểu mẫu nhập điểm phải dễ thao tác, không bị tràn màn hình.
+````
+
+**Cách kiểm tra:**
+
+- Chọn một lớp, điểm danh một học viên Có mặt và một học viên Vắng; tải lại trang để kiểm tra dữ liệu.
+- Nhập điểm cho học viên, kiểm tra kết quả Đạt hoặc Không đạt theo điểm chuẩn đã cấu hình.
+- Thử sửa kết quả bằng tài khoản không có quyền và xác nhận hệ thống từ chối.
+- Kiểm tra trên điện thoại, sau đó đồng bộ GitHub hoặc tải bản ZIP.
+
+### Vòng 7: Vòng 7 – Chứng nhận, giao nhận và rà soát toàn hệ thống
+
+````
+Hãy đọc lại FILE_LUAT, PROMPT_TONG và toàn bộ các vòng trước. Chỉ triển khai các chức năng dưới đây và rà soát tổng thể. Không viết lại ứng dụng hoặc xóa chức năng đang chạy tốt.
+
+**MÀN HÌNH: CHỨNG CHỈ/CHỨNG NHẬN**
+
+Các thành phần:
+- Danh sách học viên đã đạt.
+- Mã học viên, họ tên, lớp, khóa học.
+- Loại giấy: Giấy chứng nhận, Giấy chứng chỉ hoặc cả hai.
+- Ngày cấp, số hiệu giấy.
+- Người xác nhận.
+- Trạng thái: Chờ cấp, Đã cấp, Đã bàn giao giao nhận.
+- Nút Tạo hồ sơ cấp giấy, Chỉnh sửa, Xem chi tiết.
+
+Logic:
+- Chỉ học viên có kết quả đạt đã xác nhận mới được lập hồ sơ cấp giấy.
+- Một học viên có thể được cấp một hoặc cả hai loại giấy.
+- Không cấp trùng số hiệu giấy.
+- Lưu thông tin giấy vào Firestore.
+
+**MÀN HÌNH: GIAO NHẬN**
+
+Các thành phần:
+- Danh sách giấy cần gửi.
+- Tên học viên, mã học viên, loại giấy.
+- Địa chỉ nhận, số điện thoại, người nhận.
+- Ngày bàn giao.
+- Mã vận đơn.
+- Trạng thái: Chờ gửi, Đã gửi, Đang vận chuyển, Đã giao, Giao thất bại.
+- Nút Cập nhật giao nhận và Xem chi tiết.
+
+Logic:
+- Tự lấy địa chỉ từ hồ sơ học viên.
+- Cho phép chỉnh sửa địa chỉ trước khi gửi.
+- Mỗi giấy được theo dõi tình trạng giao nhận.
+- Lưu lịch sử thay đổi trạng thái.
+
+**RÀ SOÁT TOÀN BỘ GIAO DIỆN VÀ BẢO MẬT**
+
+Kiểm tra tất cả màn hình đã triển khai:
+- Màu nền #FFF7F8.
+- Nền phụ #FCE7EF.
+- Thẻ #FFFFFF.
+- Chữ chính #3A1F27.
+- Chữ phụ #8A6670.
+- Nút chính #E85D75.
+- Màu nhấn #F4A261.
+- Thành công #16A34A.
+- Cảnh báo #D97706.
+- Lỗi #DC2626.
+- Font Nunito.
+- Khoảng cách, kích thước chữ, bo góc và nút bấm nhất quán.
+- Hoa văn chuyển động nhẹ, không che nội dung.
+- Các màn hình hoạt động tốt trên máy tính, máy tính bảng và điện thoại.
+- Có trạng thái chưa có dữ liệu, đang tải và lỗi.
+- Kiểm tra quyền truy cập tại giao diện và Firebase.
+- Kiểm tra Security Rules, không để dữ liệu nội bộ truy cập công khai.
+- Kiểm tra nhật ký hoạt động và khả năng tải lại dữ liệu.
+
+Không tự ý thay đổi Collection hoặc trường dữ liệu trong quá trình rà soát.
+
+Sau khi hoàn thành, lập danh sách chức năng đã hoàn thành, chức năng còn thiếu và lỗi cần sửa.
+````
+
+**Cách kiểm tra:**
+
+- Tạo hồ sơ chứng nhận cho học viên đạt, kiểm tra loại giấy và số hiệu giấy được lưu chính xác.
+- Chuyển hồ sơ sang Giao nhận, kiểm tra địa chỉ học viên và cập nhật trạng thái giao hàng.
+- Mở lần lượt các màn hình trên máy tính và điện thoại; kiểm tra màu sắc, nút bấm, trạng thái lỗi, quyền truy cập và dữ liệu sau khi tải lại.
+- Sau khi nghiệm thu vòng cuối, đồng bộ toàn bộ mã nguồn lên GitHub hoặc tải bản ZIP lưu trữ.
+
+---
+
+## Phần B · Việc của bạn
+
+### Việc cần chuẩn bị
+
+- [ ] Đăng nhập AI Studio (aistudio.google.com) bằng tài khoản Google
+- [ ] (Tùy chọn) Mua tên miền nếu muốn địa chỉ riêng
+
+### Nghiệm thu và bảo mật
+
+- [ ] Bật Security Rules của Firestore, không để chế độ mở cho tất cả
+- [ ] Thông tin khách (số điện thoại, email) chỉ người có quyền mới xem được
+- [ ] Không có mật khẩu hay khóa bí mật nào nằm trong phần giao diện
+- [ ] Đã sao lưu dữ liệu ít nhất một lần
+- [ ] Đã thử trên điện thoại và máy tính
+- [ ] Đã cho 3–5 người thật dùng thử và sửa các lỗi họ gặp
+- [ ] Nếu thu thập thông tin khách: có ghi rõ dùng dữ liệu để làm gì
+
+### Nghiệm thu
+
+Thực hiện nghiệm thu bằng dữ liệu mẫu đã lưu trong Firebase trước khi đưa ứng dụng vào sử dụng chính thức.
+
+### Checklist chức năng
+
+- [ ] Đăng nhập và hiển thị đúng quyền của từng phòng ban.
+- [ ] Thêm, sửa, tìm kiếm và phân loại khách hàng.
+- [ ] Chuyển khách hàng đúng nhóm Giảm mỡ hoặc Đào tạo dinh dưỡng.
+- [ ] Tạo và quản lý danh mục khóa học, lớp học.
+- [ ] Thêm học viên và cấp mã từ 001 đến 100 theo từng lớp.
+- [ ] Không cho trùng mã trong cùng lớp và không vượt quá 100 học viên.
+- [ ] Chỉnh sửa thông tin học viên và lớp học.
+- [ ] Quản lý Viện, Bác sĩ và lịch học.
+- [ ] Điểm danh và lưu lịch sử điểm danh.
+- [ ] Nhập điểm và xét kết quả thi.
+- [ ] Cấp đúng giấy chứng nhận hoặc chứng chỉ.
+- [ ] Theo dõi trạng thái giao nhận.
+- [ ] Theo dõi học phí đã thu và công nợ.
+- [ ] Báo cáo doanh thu tổng và doanh thu từng lớp.
+- [ ] Xuất dữ liệu Excel.
+- [ ] Ghi nhật ký hoạt động.
+- [ ] Dữ liệu vẫn còn sau khi đăng xuất, đóng ứng dụng và tải lại trang.
+
+### Kịch bản dùng thử cho 5 người thật
+
+| Người thử | Giao việc | Quan sát và câu hỏi |
+|---|---|---|
+| Nhân viên Bán Hàng | Thêm khách hàng, đăng ký khóa học | Có dễ nhập và tìm kiếm không? |
+| Nhân viên Tuyển Sinh | Phân lớp, cấp mã, xếp lịch | Có dễ điều phối và tránh nhầm lớp không? |
+| Nhân viên Kế Toán | Ghi nhận thanh toán, kiểm tra công nợ | Số liệu đã thu và còn nợ có chính xác không? |
+| Nhân viên Health Coach | Quản lý học viên giảm mỡ | Có dễ theo dõi Huấn luyện viên và tiến độ không? |
+| Giám Đốc | Xem tổng quan và báo cáo | Có đủ thông tin để ra quyết định không? |
+
+Ghi nhận thời gian hoàn thành công việc, lỗi thao tác, nội dung khó hiểu và chức năng còn thiếu.
+
+### Kiểm tra trên điện thoại và máy tính
+
+- Máy tính: Kiểm tra sidebar, bảng dữ liệu, biểu đồ và biểu mẫu.
+- Điện thoại: Kiểm tra menu thu gọn, nút bấm, nhập liệu và cuộn bảng.
+- Thử mạng chậm và tải lại trang.
+- Thử đăng nhập nhiều tài khoản có quyền khác nhau.
+
+### Điều kiện để ra mắt
+
+- Hoàn thành toàn bộ chức năng MVP.
+- Không có lỗi nghiêm trọng về dữ liệu, phân quyền và tài chính.
+- Firebase lưu dữ liệu thành công và truy xuất ổn định.
+- Không có mã học viên trùng trong cùng lớp.
+- Báo cáo doanh thu và công nợ được đối chiếu chính xác.
+- Có bản sao lưu dữ liệu và mã nguồn trước khi sử dụng thật.
+- Nhân viên được hướng dẫn sử dụng và cấp tài khoản riêng.
+
+Chỉ đưa vào vận hành chính thức sau khi Giám Đốc xác nhận kết quả nghiệm thu.
+
+### Triển khai và vận hành
+
+**Đưa lên mạng:** Cloud Run, bấm nút triển khai ngay trong AI Studio để có link công khai
+
+**Tên miền:** Gắn tên miền trong Cloud Run (ánh xạ tên miền), hoặc đặt Firebase Hosting phía trước rồi gắn tên miền ở đó.
+
+### Triển khai và vận hành
+
+### Đưa ứng dụng lên mạng
+
+Sử dụng Google AI Studio để triển khai ứng dụng Fresh & Fit Academy Manager lên Cloud Run.
+
+Các thao tác:
+
+- Mở dự án Fresh & Fit Academy Manager trong Google AI Studio.
+- Kiểm tra ứng dụng đã chạy ổn định ở chế độ Preview.
+- Kiểm tra đăng nhập, kết nối Firebase, lưu dữ liệu và phân quyền.
+- Mở chức năng Deploy app hoặc nút triển khai tương ứng trong AI Studio.
+- Chọn triển khai lên Cloud Run theo hướng dẫn hiển thị.
+- Chọn tài khoản Google Cloud và dự án phù hợp.
+- Xác nhận các thiết lập triển khai và thực hiện Deploy.
+- Chờ hệ thống triển khai hoàn tất.
+- Sao chép đường dẫn công khai được cấp.
+- Mở đường dẫn bằng trình duyệt khác để kiểm tra ứng dụng.
+- Đăng nhập bằng tài khoản nhân viên và thử các chức năng thực tế.
+
+Lưu ý: Cần cấu hình Firebase phù hợp với tên miền và địa chỉ triển khai trước khi đưa vào sử dụng chính thức.
+
+### Tên miền
+
+Có hai phương án cho Fresh & Fit:
+
+- Gắn tên miền riêng trực tiếp vào Cloud Run bằng chức năng ánh xạ tên miền.
+- Hoặc đặt Firebase Hosting phía trước rồi gắn tên miền tại Firebase Hosting.
+
+Nên chọn một phương án sau khi kiểm tra cấu hình triển khai thực tế. Tên miền riêng giúp nhân viên dễ nhớ và tăng tính chuyên nghiệp.
+
+### Chi phí ước tính hằng tháng
+
+| Hạng mục | Chi phí |
+|---|---|
+| Google AI Studio | Có thể bắt đầu với quyền sử dụng miễn phí theo giới hạn hiện hành. |
+| Firebase Authentication | Có mức miễn phí theo gói và hạn mức sử dụng. |
+| Cloud Firestore | Có hạn mức miễn phí; có thể tính phí khi vượt hạn mức. |
+| Cloud Run | Có hạn mức miễn phí; có thể phát sinh phí theo tài nguyên sử dụng. |
+| Google Cloud | Có thể phát sinh chi phí lưu trữ, xử lý và truyền dữ liệu. |
+| Tên miền riêng | Có phí đăng ký và gia hạn theo nhà cung cấp. |
+
+Không mặc định tất cả đều miễn phí. Cần theo dõi bảng sử dụng và ngân sách trên Firebase, Google Cloud để tránh phát sinh ngoài dự kiến.
+
+### Sao lưu dữ liệu
+
+- Sao lưu dữ liệu Firestore định kỳ.
+- Xuất danh sách khách hàng, học viên, lớp học và tài chính ra Excel.
+- Lưu bản sao lưu ở nơi riêng biệt, có giới hạn quyền truy cập.
+- Lưu mã nguồn trên GitHub hoặc tải ZIP sau mỗi vòng nâng cấp.
+- Kiểm tra khả năng khôi phục dữ liệu từ bản sao lưu.
+- Không sử dụng bản Excel xuất ra làm nguồn dữ liệu chính thay thế Firebase.
+
+### Thu phản hồi và đo hiệu quả
+
+Trong tháng đầu vận hành:
+
+- Ghi nhận lỗi và yêu cầu của từng phòng ban.
+- Theo dõi thời gian nhập khách hàng và phân lớp.
+- Đối chiếu doanh thu và công nợ với Phòng Kế Toán.
+- Kiểm tra tỷ lệ dữ liệu liên kết chính xác.
+- Đánh giá mục tiêu giảm ít nhất 70% thời gian nhập liệu và tổng hợp báo cáo.
+- Họp đánh giá định kỳ với Giám Đốc và quản lý các phòng ban.
+
+### Phiên bản 2
+
+Sau khi MVP hoạt động ổn định, triển khai theo nhu cầu thực tế:
+
+- Tự động nhắc lịch học và lịch thanh toán.
+- Báo cáo quản trị nâng cao theo phòng ban, khóa học và nhân viên.
+- Quản lý chiến dịch Marketing và hiệu quả tuyển sinh.
+- Nâng cấp quản lý giao nhận và theo dõi vận chuyển.
+- Hoàn thiện ứng dụng trên điện thoại.
+- Nâng cấp phân quyền, sao lưu và kiểm soát dữ liệu.
+- Nâng cấp: nối Google Drive API, Google Calendar API, GHN API.
+
+### Hướng dẫn gắn tên miền từ đầu
+
+### Bước 1: Mua tên miền
+- **Đuôi .vn:** mua ở nhà đăng ký được VNNIC công nhận (Mắt Bão, PA Việt Nam, Nhân Hòa…). Cần CCCD, hoặc giấy phép kinh doanh nếu đăng ký cho công ty.
+- **Đuôi .com:** mua được ở nhiều nơi, không cần giấy tờ.
+- **Mẹo:** tên ngắn, không dấu, tránh dấu gạch ngang. Bật tự gia hạn để không bị mất tên miền.
+
+### Bước 2: Đưa tên miền về Cloudflare (miễn phí)
+1. Tạo tài khoản ở cloudflare.com
+2. Chọn thêm tên miền, nhập tên miền vừa mua, chọn gói Free
+3. Cloudflare đưa cho bạn 2 địa chỉ nameserver
+
+### Bước 3: Đổi nameserver ở nơi mua tên miền
+1. Đăng nhập trang quản lý tên miền ở nơi bạn đã mua
+2. Tìm mục **Nameserver** hoặc **DNS**, thay bằng 2 địa chỉ Cloudflare vừa đưa
+3. Chờ Cloudflare báo **Active**. Thường mất vài phút đến 24 giờ, đuôi .vn có thể lâu hơn.
+
+### Bước 4: Lấy thông tin bản ghi từ nền tảng đặt app
+1. Vào phần tên miền tùy chỉnh (custom domain) của nền tảng
+2. Nhập địa chỉ muốn dùng. Nên dùng tên miền phụ cho app, ví dụ `app.tenshop.vn`, để giữ tên miền chính cho website
+3. Nền tảng sẽ cho một hoặc vài bản ghi: thường là CNAME hoặc A, đôi khi thêm TXT để xác minh
+
+### Bước 5: Thêm bản ghi vào Cloudflare
+- Vào mục DNS, thêm bản ghi đúng như nền tảng đưa. Cột Tên điền `app` cho tên miền phụ, hoặc `@` cho tên miền chính.
+- **Quan trọng:** để biểu tượng đám mây màu **xám** (chỉ DNS) để nền tảng xác minh được và tự cấp HTTPS.
+
+### Bước 6: Xác minh
+Quay lại nền tảng, bấm Xác minh (Verify), chờ ổ khóa HTTPS được cấp.
+
+### Bước 7: Kiểm tra
+- Mở bằng `https://`, thử cả bản có `www` và không có `www`
+- Thử trên điện thoại khi dùng 4G, không bắt Wi-Fi
+
+### Riêng Apps Script (không gắn thẳng được)
+1. Trong Cloudflare, thêm bản ghi A cho `app` trỏ về `192.0.2.1`, để đám mây **màu cam**
+2. Vào **Rules**, tạo Redirect Rule chuyển `app.tenshop.vn` về link ứng dụng web của script
+
+Lưu ý: sau khi chuyển hướng, thanh địa chỉ vẫn hiện link của Google.
+
+### Lỗi hay gặp
+| Lỗi | Cách sửa |
+|---|---|
+| Chuyển hướng quá nhiều lần | Trong Cloudflare, mục SSL/TLS chọn **Full** |
+| Nền tảng báo không xác minh được | Kiểm tra đám mây đang màu xám, tên bản ghi gõ đúng, chờ thêm |
+| Máy này vào được, máy khác không | DNS chưa cập nhật hết, chờ vài giờ |
+
+### Email theo tên miền (ví dụ hotro@tenshop.vn)
+- **Chỉ cần nhận thư:** dùng Email Routing của Cloudflare (miễn phí) để chuyển tiếp về Gmail
+- **Cần gửi thư chuyên nghiệp:** dùng Google Workspace, thêm các bản ghi SPF, DKIM, DMARC theo hướng dẫn của họ để thư không vào mục spam
+
+---
+
+## Phụ lục · Bản đặc tả
+
+### 1. Kiểm tra vấn đề
+
+### Kiểm tra vấn đề
+
+### Ai đang đau (người dùng cụ thể)
+
+Fresh & Fit có nhiều bộ phận cùng tham gia vào một quy trình phục vụ khách hàng và đào tạo. Những người gặp khó khăn trực tiếp gồm:
+
+- Phòng Bán Hàng: Quản lý khách hàng, khóa học đã bán và tình trạng thanh toán.
+- Phòng Tuyển Sinh: Phân lớp, sắp xếp học viên, điều phối Viện, Bác sĩ và lịch học.
+- Phòng Kế Toán: Theo dõi học phí, doanh thu từng lớp và công nợ.
+- Phòng Health Coach: Quản lý học viên giảm mỡ và Huấn luyện viên.
+- Phòng Giám Đốc: Theo dõi tình hình kinh doanh và hiệu quả hoạt động.
+
+### Đau bao lâu một lần và mất gì
+
+Vấn đề xảy ra hằng ngày khi có khách hàng mới, học viên đăng ký, chuyển lớp, đóng học phí hoặc hoàn thành khóa học. Việc nhập dữ liệu nhiều lần dễ gây sai sót, trùng học viên, nhầm mã lớp, thất lạc thông tin và bỏ sót công nợ. Công ty mất thời gian tổng hợp báo cáo, khó kiểm soát tiến độ học tập và có nguy cơ ảnh hưởng đến trải nghiệm khách hàng.
+
+### Giải pháp có sẵn và vì sao vẫn nên tự làm
+
+- Google Sheets: Quản lý được danh sách, công thức và báo cáo nhưng khó phân quyền, khó vận hành nhiều quy trình liên kết.
+- Excel: Dễ sử dụng nhưng dữ liệu dễ phân tán, khó cập nhật đồng thời.
+- Phần mềm quản lý đào tạo có sẵn: Có thể quản lý học viên nhưng thường không phù hợp hoàn toàn với quy trình kết hợp đào tạo dinh dưỡng, giảm mỡ, công nợ và giao nhận của Fresh & Fit.
+
+Nên tự xây dựng vì công ty cần một hệ thống thống nhất, có quy trình riêng và có thể mở rộng theo hoạt động thực tế.
+
+### Câu chốt
+
+Vấn đề: Dữ liệu khách hàng, học viên, lớp học, tài chính và đào tạo đang thiếu sự liên kết · Người dùng: Phòng Bán Hàng, Tuyển Sinh, Kế Toán, Health Coach và Ban Giám Đốc · Kết quả mong muốn: Quản lý tập trung, tự động hóa quy trình và kiểm soát toàn bộ hoạt động đào tạo trên một ứng dụng.
+
+### 2. Mô tả đặc tính sản phẩm
+
+### Mô tả đặc tính sản phẩm
+
+### Mục tiêu đo được
+
+- Giảm ít nhất 70% thời gian nhập liệu và tổng hợp báo cáo thủ công.
+- Đạt ít nhất 98% dữ liệu khách hàng, học viên, lớp học và học phí được liên kết chính xác.
+- Đảm bảo 100% học viên có trạng thái học phí, điểm danh và tình trạng cấp chứng nhận được theo dõi.
+
+### Người dùng và vai trò
+
+| Người dùng | Vai trò |
+|---|---|
+| Giám Đốc | Xem tổng quan, doanh thu và báo cáo toàn công ty. |
+| Phòng Bán Hàng | Tạo khách hàng, cập nhật đăng ký khóa học và thanh toán ban đầu. |
+| Phòng Tuyển Sinh | Phân lớp, quản lý học viên, lịch học, điểm danh, thi và chứng nhận. |
+| Phòng Kế Toán | Quản lý thu học phí, công nợ và doanh thu. |
+| Phòng Health Coach | Quản lý học viên giảm mỡ và Huấn luyện viên. |
+| Phòng Hành Chính Nhân Sự | Quản lý nhân sự và phòng ban. |
+| Phòng Marketing | Theo dõi dữ liệu phục vụ hoạt động kinh doanh. |
+| Phòng Kích Sữa | Quản lý khách hàng và hoạt động dịch vụ kích sữa. |
+
+### Kịch bản dùng
+
+- Là nhân viên Bán Hàng, tôi muốn nhập thông tin khách hàng và khóa học đã đăng ký, để chuyển đúng dữ liệu sang bộ phận phụ trách.
+- Là nhân viên Tuyển Sinh, tôi muốn phân học viên vào lớp phù hợp, để quản lý danh sách chính xác.
+- Là Quản lý Tuyển Sinh, tôi muốn cấp mã học viên từ 001 đến 100 theo từng lớp, để tránh trùng mã trong cùng lớp.
+- Là nhân viên Tuyển Sinh, tôi muốn xếp lịch học và phân công Viện, Bác sĩ, để tổ chức giảng dạy thuận tiện.
+- Là giảng viên hoặc nhân viên được phân quyền, tôi muốn điểm danh học viên, để theo dõi quá trình tham gia khóa học.
+- Là nhân viên Tuyển Sinh, tôi muốn nhập điểm và xét điều kiện cấp chứng nhận hoặc chứng chỉ, để quản lý kết quả đào tạo.
+- Là nhân viên Kế Toán, tôi muốn theo dõi học phí đã thu và công nợ, để kiểm soát doanh thu.
+- Là nhân viên giao nhận, tôi muốn theo dõi địa chỉ và trạng thái vận chuyển, để đảm bảo học viên nhận được giấy tờ.
+
+### Bản đầu (MVP) và Để sau
+
+| Bản đầu (MVP) | Để sau |
+|---|---|
+| Quản lý khách hàng và khóa học. | Quản lý chiến dịch Marketing chuyên sâu. |
+| Quản lý lớp Giảm mỡ và lớp Đào tạo dinh dưỡng. | Phân tích hiệu quả từng chiến dịch bán hàng. |
+| Quản lý học viên, cấp mã và phân lớp. | Ứng dụng riêng cho điện thoại. |
+| Quản lý Viện, Bác sĩ và lịch học. | Tự động nhắc lịch học và lịch thanh toán. |
+| Điểm danh, nhập điểm, cấp chứng nhận và chứng chỉ. | Tự động hóa quy trình giao nhận. |
+| Theo dõi học phí và công nợ. | Báo cáo quản trị nâng cao. |
+
+### Tiêu chí thành công
+
+- Thông tin khách hàng được chuyển đúng nhóm dịch vụ và khóa học.
+- Không có hai học viên trùng mã trong cùng một lớp.
+- Học viên chưa đóng đủ tiền vẫn được phép vào lớp và được cảnh báo chưa hoàn tất học phí.
+- Chỉnh sửa thông tin được lưu vào Firebase, không mất khi đóng hoặc tải lại ứng dụng.
+- Có thể tra cứu lịch học, điểm danh, kết quả thi và tình trạng chứng nhận.
+- Giám Đốc xem được báo cáo doanh thu tổng và doanh thu từng lớp.
+- Các thao tác quan trọng có nhật ký ghi nhận người thực hiện và thời gian thực hiện.
+
+### 3. Công cụ và nơi lưu dữ liệu
+
+### Công cụ và nơi lưu dữ liệu
+
+### Loại sản phẩm
+
+- Loại sản phẩm: App Web.
+- Tên dự án: Fresh & Fit Academy Manager.
+- Công cụ xây dựng: Google AI Studio – chế độ Build.
+- Nơi lưu dữ liệu chính: Firebase.
+- Thời gian dự kiến: 3–4 tuần.
+- Định hướng giao diện: Hồng pastel, trắng và hồng đào; thiết kế chuyên nghiệp, dễ sử dụng, có họa tiết hoa văn chuyển động nhẹ phía sau nội dung. Ưu tiên tốc độ tải và khả năng sử dụng trên máy tính, máy tính bảng và điện thoại.
+
+### Vì sao AI Studio hợp đúng vấn đề này
+
+- Người dùng chưa biết lập trình: Có thể mô tả yêu cầu bằng tiếng Việt để AI hỗ trợ tạo giao diện và viết code.
+- Dự án có nhiều module: Có thể phát triển từng hạng mục như Khách hàng, Lớp học, Học viên, Điểm danh và Tài chính.
+- Có Firebase hỗ trợ lưu dữ liệu trực tuyến, đăng nhập và đồng bộ thông tin giữa nhiều thiết bị.
+- Có thể bắt đầu bằng công cụ miễn phí, phù hợp với ngân sách hiện tại của Fresh & Fit.
+
+### Nơi lưu dữ liệu và vì sao
+
+Sử dụng Firebase làm nơi lưu trữ dữ liệu chính.
+
+- Firebase Authentication: Quản lý tài khoản đăng nhập và xác thực người dùng.
+- Cloud Firestore: Lưu khách hàng, học viên, lớp học, khóa học, lịch học, điểm danh, kết quả thi, chứng nhận, công nợ và nhân sự.
+- Firebase Security Rules: Kiểm soát quyền xem, thêm, sửa dữ liệu theo vai trò và phòng ban.
+- Nhật ký hoạt động: Ghi nhận người tạo, người chỉnh sửa và thời điểm thay đổi dữ liệu.
+
+**Nguyên tắc quan trọng:** Firebase là nguồn dữ liệu chính thức. Không lưu dữ liệu nghiệp vụ quan trọng chỉ trong trình duyệt. Mỗi thao tác thêm, sửa phải được lưu vào Firebase và xác nhận thành công trước khi thông báo hoàn tất. Có thể xuất dữ liệu sang Google Sheets và Excel để báo cáo, đối chiếu và sao lưu.
+
+### Đường nâng cấp khi app lớn
+
+Khi ứng dụng hoạt động ổn định và có nhiều người sử dụng:
+
+- Xuất mã nguồn dự án và quản lý phiên bản trên GitHub.
+- Có thể tiếp tục phát triển bằng Claude Code hoặc Codex.
+- Nâng cấp hệ thống phân quyền, báo cáo, sao lưu và kiểm soát dữ liệu.
+- Khi cần thiết, có thể chuyển sang Supabase nếu kiến trúc và quy mô dữ liệu yêu cầu.
+- Giữ nguyên quy trình nghiệp vụ và dữ liệu hiện có trong quá trình nâng cấp.
+
+### Cần chuẩn bị tài khoản gì
+
+| Tài khoản | Mục đích |
+|---|---|
+| Google Account | Đăng nhập Google AI Studio và quản lý dự án. |
+| Google AI Studio | Tạo và phát triển ứng dụng bằng chế độ Build. |
+| Firebase | Lưu dữ liệu, quản lý đăng nhập và phân quyền. |
+| Google Sheets | Xuất báo cáo và đối chiếu dữ liệu. |
+| Google Drive | Lưu trữ file xuất và tài liệu nghiệp vụ. |
+| GitHub (khuyến nghị) | Lưu mã nguồn và quản lý các phiên bản ứng dụng. |
+
+**Phạm vi phiên bản 1:** Chỉ sử dụng Google AI Studio và Firebase. Chưa kết nối dịch vụ bên ngoài.
+
+**Phiên bản 2:** Nâng cấp: nối Google Drive API, Google Calendar API, GHN API.
+
+### 4. Thiết kế dữ liệu
+
+### Thiết kế dữ liệu
+
+Ứng dụng sử dụng Firebase Firestore làm nơi lưu trữ dữ liệu chính. Mỗi nhóm dữ liệu được tổ chức thành một Collection (bộ sưu tập), mỗi bản ghi là một Document (tài liệu).
+
+Nguyên tắc thiết kế:
+- Mỗi khách hàng, học viên, lớp học và giao dịch có một ID riêng, không thay đổi.
+- Không dùng tên khách hàng hoặc số điện thoại làm ID.
+- Mỗi học viên có thể tham gia nhiều khóa học.
+- Mã học viên được cấp riêng theo từng lớp, từ 001 đến 100.
+- Mã học viên được phép trùng giữa hai lớp khác nhau, nhưng tuyệt đối không được trùng trong cùng một lớp.
+- Khi chuyển lớp, phải lưu lịch sử lớp cũ và lớp mới.
+- Không xóa vĩnh viễn giao dịch đã xác nhận.
+- Dữ liệu tài chính phải có lịch sử chỉnh sửa.
+
+### Các bảng dữ liệu
+
+#### Collection: users (Tài khoản đăng nhập)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| user_id | string | U001 | Mã tài khoản |
+| full_name | string | Nguyễn Thị A | Họ tên |
+| email | string | a@gmail.com | Email đăng nhập |
+| phone | string | 0901234567 | Số điện thoại |
+| role | string | enrollment | Vai trò |
+| department_id | string | DEP02 | Phòng ban |
+| status | string | active | active, inactive |
+| created_at | timestamp | Thời gian | Ngày tạo |
+| updated_at | timestamp | Thời gian | Ngày cập nhật |
+
+#### Collection: departments (Phòng ban)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| department_id | string | DEP01 | Mã phòng ban |
+| department_name | string | Phòng Bán Hàng | Tên phòng |
+| description | string | Tư vấn khách hàng | Mô tả |
+| manager_id | string | U001 | Người quản lý |
+| status | string | active | Trạng thái |
+
+Dữ liệu phòng ban ban đầu:
+- Phòng Giám Đốc.
+- Phòng Bán Hàng.
+- Phòng Tuyển Sinh.
+- Phòng Kế Toán.
+- Phòng Hành Chính Nhân Sự.
+- Phòng Marketing.
+- Phòng Health Coach.
+- Phòng Kích Sữa.
+
+#### Collection: employees (Nhân sự)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| employee_id | string | NV001 | Mã nhân sự |
+| full_name | string | Nguyễn Thị A | Họ tên |
+| phone | string | 0901234567 | Điện thoại |
+| email | string | a@gmail.com | Email |
+| department_id | string | DEP02 | Phòng ban |
+| position | string | Nhân viên tuyển sinh | Chức vụ |
+| manager_id | string | NV002 | Quản lý trực tiếp |
+| start_date | timestamp | Ngày | Ngày bắt đầu |
+| status | string | active | Trạng thái |
+
+#### Collection: customers (Khách hàng)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| customer_id | string | KH0001 | Mã khách hàng |
+| full_name | string | Nguyễn Thị B | Họ tên |
+| phone | string | 0901234567 | Số điện thoại |
+| email | string | b@gmail.com | Email |
+| gender | string | female | Giới tính |
+| date_of_birth | timestamp | Ngày | Ngày sinh |
+| address | string | TP.HCM | Địa chỉ |
+| service_type | string | weight_loss | Giảm mỡ hoặc đào tạo dinh dưỡng |
+| course_id | string | KH001 | Khóa học đăng ký |
+| customer_status | string | enrolled | Trạng thái khách hàng |
+| sales_employee_id | string | NV003 | Nhân viên bán hàng |
+| note | string | Khách cần tư vấn | Ghi chú |
+| created_at | timestamp | Thời gian | Ngày tạo |
+| updated_at | timestamp | Thời gian | Ngày sửa |
+
+#### Collection: courses (Danh mục khóa học)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| course_id | string | COURSE001 | Mã khóa học |
+| course_name | string | Dinh dưỡng gia đình | Tên khóa học |
+| category | string | nutrition | nutrition hoặc weight_loss |
+| tuition_fee | number | 2700000 | Học phí |
+| duration | string | 6 buổi | Thời lượng |
+| description | string | Nội dung khóa học | Mô tả |
+| status | string | active | Trạng thái |
+
+#### Collection: classes (Lớp học)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| class_id | string | LH001 | Mã lớp duy nhất |
+| class_name | string | Dinh dưỡng K21 | Tên lớp |
+| class_type | string | nutrition | Nhóm Giảm mỡ hoặc Dinh dưỡng |
+| course_id | string | COURSE001 | Khóa học |
+| class_code | string | K21 | Mã hiển thị |
+| start_date | timestamp | Ngày | Ngày bắt đầu |
+| end_date | timestamp | Ngày | Ngày kết thúc |
+| max_students | number | 100 | Tối đa 100 học viên |
+| institute_id | string | INST001 | Viện phụ trách |
+| manager_id | string | NV005 | Quản lý lớp |
+| coach_id | string | NV008 | Huấn luyện viên |
+| class_status | string | preparing | Trạng thái lớp |
+| created_at | timestamp | Thời gian | Ngày tạo |
+
+#### Collection: enrollments (Học viên đăng ký lớp)
+
+Đây là bảng quan trọng nhất để quản lý mã học viên riêng theo từng lớp.
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| enrollment_id | string | ENR001 | ID đăng ký |
+| student_id | string | HV001 | Mã hồ sơ học viên |
+| customer_id | string | KH0001 | Khách hàng ban đầu |
+| class_id | string | LH001 | Lớp tham gia |
+| course_id | string | COURSE001 | Khóa học |
+| student_code | string | 001 | Mã học viên trong lớp |
+| tuition_fee | number | 2700000 | Học phí |
+| paid_amount | number | 1350000 | Đã thanh toán |
+| remaining_amount | number | 1350000 | Còn phải thanh toán |
+| payment_status | string | partial | paid, partial, unpaid |
+| learning_status | string | studying | Trạng thái học |
+| enrolled_at | timestamp | Thời gian | Ngày vào lớp |
+| note | string | Học viên mới | Ghi chú |
+
+Quy tắc:
+- Mỗi cặp class_id và student_code phải duy nhất.
+- student_code được phép trùng nếu class_id khác nhau.
+- Không cấp mã vượt quá 100.
+- Khi lớp đủ 100 học viên, thông báo lớp đã đầy.
+- Việc cấp mã phải được xử lý an toàn để hai nhân viên thêm học viên cùng lúc không bị trùng mã.
+- Cho phép người có quyền chỉnh sửa mã học viên nhưng phải kiểm tra trùng trước khi lưu.
+
+#### Collection: institutes (Viện đào tạo)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| institute_id | string | INST001 | Mã viện |
+| institute_name | string | Viện đào tạo A | Tên viện |
+| address | string | TP.HCM | Địa chỉ |
+| phone | string | 0901234567 | Điện thoại |
+| contact_person | string | Nguyễn Văn A | Người liên hệ |
+| status | string | active | Trạng thái |
+
+#### Collection: doctors (Bác sĩ)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| doctor_id | string | DOC001 | Mã bác sĩ |
+| full_name | string | BS Nguyễn Văn A | Họ tên |
+| institute_id | string | INST001 | Viện trực thuộc |
+| specialty | string | Dinh dưỡng | Chuyên môn |
+| phone | string | 0901234567 | Điện thoại |
+| email | string | a@gmail.com | Email |
+| status | string | active | Trạng thái |
+
+#### Collection: schedules (Lịch học)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| schedule_id | string | SCH001 | Mã lịch |
+| class_id | string | LH001 | Lớp học |
+| institute_id | string | INST001 | Viện |
+| doctor_id | string | DOC001 | Bác sĩ |
+| instructor_id | string | NV008 | Giảng viên |
+| session_name | string | Buổi 01 | Tên buổi |
+| study_date | timestamp | Ngày | Ngày học |
+| start_time | string | 19:30 | Giờ bắt đầu |
+| end_time | string | 21:30 | Giờ kết thúc |
+| study_location | string | Online | Địa điểm |
+| schedule_status | string | scheduled | Trạng thái |
+
+#### Collection: attendance (Điểm danh)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| attendance_id | string | ATT001 | Mã điểm danh |
+| schedule_id | string | SCH001 | Buổi học |
+| class_id | string | LH001 | Lớp |
+| enrollment_id | string | ENR001 | Học viên đăng ký |
+| student_code | string | 001 | Mã học viên |
+| attendance_status | string | present | present, absent, late |
+| note | string | Đi muộn | Ghi chú |
+| marked_by | string | U001 | Người điểm danh |
+| marked_at | timestamp | Thời gian | Thời điểm điểm danh |
+
+#### Collection: assessments (Bài kiểm tra và kỳ thi)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| assessment_id | string | ASM001 | Mã bài thi |
+| class_id | string | LH001 | Lớp |
+| assessment_name | string | Kiểm tra cuối khóa | Tên bài |
+| assessment_type | string | certificate | Kiểm tra hoặc thi |
+| passing_score | number | 70 | Điểm đạt |
+| max_score | number | 100 | Điểm tối đa |
+| certificate_type | string | certificate | Chứng nhận, chứng chỉ hoặc cả hai |
+| exam_date | timestamp | Ngày | Ngày thi |
+| status | string | active | Trạng thái |
+
+#### Collection: assessment_results (Kết quả thi)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| result_id | string | RES001 | Mã kết quả |
+| assessment_id | string | ASM001 | Bài thi |
+| enrollment_id | string | ENR001 | Học viên |
+| student_code | string | 001 | Mã học viên |
+| score | number | 85 | Điểm |
+| result_status | string | passed | passed hoặc failed |
+| entered_by | string | U001 | Người nhập điểm |
+| entered_at | timestamp | Thời gian | Ngày nhập |
+| note | string | Đạt yêu cầu | Ghi chú |
+
+#### Collection: credentials (Chứng chỉ và chứng nhận)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| credential_id | string | CC001 | Mã giấy tờ |
+| enrollment_id | string | ENR001 | Đăng ký lớp |
+| student_id | string | HV001 | Học viên |
+| credential_type | string | certificate | Chứng nhận hoặc chứng chỉ |
+| credential_number | string | FNF001 | Số giấy |
+| issue_date | timestamp | Ngày | Ngày cấp |
+| issue_status | string | issued | Trạng thái cấp |
+| file_reference | string | File001 | Để dành cho phiên bản sau |
+| created_by | string | U001 | Người tạo |
+
+#### Collection: shipments (Giao nhận)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| shipment_id | string | SHIP001 | Mã giao nhận |
+| credential_id | string | CC001 | Giấy tờ |
+| student_id | string | HV001 | Học viên |
+| recipient_name | string | Nguyễn Thị B | Người nhận |
+| recipient_phone | string | 0901234567 | Số điện thoại |
+| delivery_address | string | TP.HCM | Địa chỉ |
+| shipping_provider | string | GHN | Đơn vị vận chuyển |
+| tracking_number | string | GHN001 | Mã vận đơn |
+| shipping_status | string | preparing | Trạng thái giao |
+| sent_at | timestamp | Thời gian | Ngày gửi |
+| delivered_at | timestamp | Thời gian | Ngày nhận |
+| delivery_note | string | Giao giờ hành chính | Ghi chú |
+
+#### Collection: payment_transactions (Giao dịch học phí)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| transaction_id | string | TT001 | Mã giao dịch |
+| enrollment_id | string | ENR001 | Đăng ký lớp |
+| student_id | string | HV001 | Học viên |
+| class_id | string | LH001 | Lớp |
+| amount | number | 1350000 | Số tiền thu |
+| payment_method | string | bank_transfer | Phương thức |
+| payment_date | timestamp | Ngày | Ngày thu |
+| reference_code | string | CK001 | Mã tham chiếu |
+| payment_status | string | confirmed | Trạng thái xác nhận |
+| created_by | string | U002 | Người tạo |
+| confirmed_by | string | U003 | Người xác nhận |
+| note | string | Đóng trước 50% | Ghi chú |
+
+Không sửa trực tiếp số tiền của giao dịch đã xác nhận. Nếu cần điều chỉnh phải có nghiệp vụ điều chỉnh riêng và lưu lịch sử.
+
+#### Collection: payment_reminders (Nhắc công nợ)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| reminder_id | string | REM001 | Mã nhắc |
+| enrollment_id | string | ENR001 | Học viên đăng ký |
+| remaining_amount | number | 1350000 | Tiền còn thiếu |
+| due_date | timestamp | Ngày | Hạn thanh toán |
+| reminder_status | string | pending | Trạng thái nhắc |
+| last_reminder_at | timestamp | Thời gian | Lần nhắc gần nhất |
+| message_status | string | not_sent | Để dành cho phiên bản sau |
+
+#### Collection: audit_logs (Nhật ký hoạt động)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| log_id | string | LOG001 | Mã nhật ký |
+| user_id | string | U001 | Người thao tác |
+| action | string | update | Thêm, sửa, chuyển, xác nhận |
+| collection_name | string | enrollments | Nhóm dữ liệu |
+| record_id | string | ENR001 | Bản ghi |
+| old_data | map | Dữ liệu cũ | Giá trị trước khi sửa |
+| new_data | map | Dữ liệu mới | Giá trị sau khi sửa |
+| created_at | timestamp | Thời gian | Thời điểm thao tác |
+
+#### Collection: system_settings (Cài đặt hệ thống)
+
+| Trường | Kiểu | Ví dụ | Ghi chú |
+|---|---|---|---|
+| setting_id | string | SET001 | Mã cài đặt |
+| setting_name | string | passing_score | Tên cài đặt |
+| setting_value | map | 70 | Giá trị |
+| description | string | Điểm đạt | Mô tả |
+| updated_by | string | U001 | Người cập nhật |
+| updated_at | timestamp | Thời gian | Ngày cập nhật |
+
+### Quan hệ giữa các bảng
+
+Sơ đồ liên kết dữ liệu:
+
+- customers → courses: Khách hàng đăng ký khóa học.
+- customers → enrollments: Khách hàng chuyển thành học viên.
+- courses → classes: Một khóa học có thể mở nhiều lớp.
+- classes → enrollments: Một lớp có nhiều học viên.
+- enrollments → payment_transactions: Một lượt đăng ký có thể có nhiều lần thanh toán.
+- classes → schedules: Một lớp có nhiều buổi học.
+- institutes → doctors: Một Viện có nhiều Bác sĩ.
+- schedules → doctors: Một Bác sĩ có thể được phân công nhiều buổi học.
+- schedules → attendance: Mỗi buổi học có nhiều lượt điểm danh.
+- classes → assessments: Một lớp có thể có nhiều bài kiểm tra.
+- assessments → assessment_results: Mỗi bài thi có kết quả của nhiều học viên.
+- assessment_results → credentials: Học viên đạt điều kiện được cấp giấy tờ tương ứng.
+- credentials → shipments: Giấy tờ được chuyển sang bộ phận giao nhận.
+- users → audit_logs: Mỗi thao tác được ghi nhận người thực hiện.
+
+Lưu ý quan trọng:
+- Không xóa hồ sơ học viên khi học viên chuyển lớp.
+- Không tạo hồ sơ khách hàng mới nếu khách hàng đã tồn tại.
+- Không cấp chứng nhận khi chưa có kết quả đạt.
+- Không tự động xem việc đóng đủ học phí là điều kiện bắt buộc để được vào lớp.
+- Báo cáo doanh thu phải tính từ các giao dịch đã xác nhận, không tính tiền còn nợ thành tiền đã thu.
+
+### Ai được xem, ai được sửa gì
+
+| Vai trò | Được xem | Được thêm/sửa |
+|---|---|---|
+| Giám Đốc | Toàn bộ dữ liệu | Cấu hình, phân quyền và duyệt nghiệp vụ theo quy định |
+| Bán Hàng | Khách hàng, khóa học, trạng thái bán | Khách hàng, thông tin đăng ký |
+| Tuyển Sinh | Học viên, lớp, lịch, điểm danh, thi, chứng nhận | Phân lớp, mã học viên, lịch học, điểm, chứng nhận |
+| Kế Toán | Học phí, giao dịch, công nợ, doanh thu | Giao dịch, xác nhận thu, điều chỉnh theo quyền |
+| Health Coach | Lớp giảm mỡ, học viên, Huấn luyện viên | Thông tin chuyên môn và theo dõi học viên |
+| Hành Chính Nhân Sự | Nhân sự, phòng ban | Hồ sơ nhân sự và phân công |
+| Marketing | Dữ liệu khách hàng được phép khai thác | Thông tin phục vụ hoạt động Marketing |
+| Kích Sữa | Khách hàng dịch vụ kích sữa | Hồ sơ và tiến độ dịch vụ được giao |
+
+Chỉ Giám Đốc hoặc người được ủy quyền mới có quyền quản lý tài khoản và phân quyền.
+
+### 5. UI/UX
+
+### UI/UX
+
+### Hành trình người dùng
+
+- Mở ứng dụng Fresh & Fit Academy Manager.
+- Đăng nhập bằng tài khoản được công ty cấp.
+- Hệ thống kiểm tra vai trò và hiển thị các chức năng tương ứng.
+- Người dùng chọn module cần làm việc trên thanh điều hướng.
+- Nhập thông tin, tìm kiếm hoặc chọn dữ liệu có sẵn.
+- Hệ thống kiểm tra dữ liệu, cảnh báo nếu thiếu hoặc trùng.
+- Người dùng xác nhận lưu.
+- Dữ liệu được ghi vào Firebase và thông báo lưu thành công.
+- Người dùng tiếp tục xử lý công việc hoặc xuất báo cáo.
+
+### Danh sách màn hình
+
+| Màn hình | Thành phần chính |
+|---|---|
+| Đăng nhập | Logo Fresh & Fit, email, mật khẩu, nút đăng nhập |
+| Tổng quan | Doanh thu, số khách hàng, số học viên, công nợ, biểu đồ |
+| Khách hàng | Danh sách, tìm kiếm, lọc, thêm và sửa khách hàng |
+| Danh mục lớp học | Hai nhóm Lớp Giảm Mỡ và Lớp Đào tạo Dinh dưỡng |
+| Lớp Giảm mỡ | Danh sách lớp, Huấn luyện viên, Quản lý Huấn luyện viên |
+| Học viên giảm mỡ | Hồ sơ, tình trạng dịch vụ, tiến độ |
+| Lớp đào tạo dinh dưỡng | Danh sách khóa học và lớp học |
+| Học viên đào tạo | Hồ sơ, mã học viên, lớp, học phí |
+| Lịch học | Lịch theo ngày, lớp, Bác sĩ và Viện |
+| Điểm danh | Danh sách học viên, có mặt, vắng, đi muộn |
+| Kiểm tra và thi | Bài kiểm tra, điểm đạt, nhập điểm |
+| Chứng chỉ/Chứng nhận | Danh sách học viên đạt, trạng thái cấp giấy |
+| Giao nhận | Địa chỉ, người nhận, mã vận đơn, trạng thái |
+| Viện và Bác sĩ | Hồ sơ Viện, Bác sĩ và lịch phân công |
+| Tài chính & Công nợ | Thu học phí, số còn nợ, ngày hẹn |
+| Nhân sự | Hồ sơ nhân viên và chức vụ |
+| Phòng ban | Danh sách phòng và nhân sự trực thuộc |
+| Báo cáo | Doanh thu tổng, doanh thu từng lớp, công nợ |
+| Xuất dữ liệu & Sync | Xuất Excel, Google Sheets |
+| Nhật ký hoạt động | Người sửa, nội dung sửa, thời gian |
+| Cài đặt hệ thống | Tài khoản, quyền, cấu hình và danh mục |
+
+### Các trạng thái cần có
+
+- Chưa có dữ liệu: Hiển thị hình minh họa nhẹ, thông báo chưa có bản ghi và nút thêm mới.
+- Đang tải: Hiển thị vòng xoay hoặc khung chờ, không cho thao tác lưu trùng.
+- Lỗi: Hiển thị nguyên nhân dễ hiểu và nút thử lại.
+- Lưu thành công: Hiển thị thông báo xác nhận.
+- Chưa hoàn tất học phí: Nhãn màu cam.
+- Đã hoàn tất học phí: Nhãn màu xanh.
+- Lớp đã đầy: Cảnh báo đỏ, không cho thêm học viên thứ 101.
+
+### Trên điện thoại
+
+- Menu chuyển thành thanh điều hướng thu gọn.
+- Bảng dữ liệu có thể cuộn ngang hoặc chuyển thành thẻ.
+- Nút thêm học viên, điểm danh và lưu thông tin dễ bấm.
+- Không để biểu mẫu quá rộng hoặc chữ quá nhỏ.
+- Các thao tác quan trọng phải có bước xác nhận.
+- Không mất dữ liệu khi chuyển màn hình hoặc tải lại ứng dụng.
+
+### Phong cách gợi ý
+
+Định hướng: Fresh & Fit Pink Premium – nhẹ nhàng, nữ tính, hiện đại, chuyên nghiệp trong lĩnh vực chăm sóc sức khỏe và đào tạo dinh dưỡng.
+
+| Thành phần | Màu | Mã màu |
+|---|---|---|
+| Nền chính | Trắng hồng rất nhạt | #FFF7F8 |
+| Nền phụ | Hồng phấn | #FCE7EF |
+| Thẻ nội dung | Trắng | #FFFFFF |
+| Chữ chính | Nâu đậm | #3A1F27 |
+| Chữ phụ | Hồng nâu | #8A6670 |
+| Nút chính | Hồng đào | #E85D75 |
+| Màu nhấn | Cam đào | #F4A261 |
+| Thành công | Xanh lá | #16A34A |
+| Cảnh báo | Cam đậm | #D97706 |
+| Lỗi | Đỏ | #DC2626 |
+| Viền | Hồng nhạt | #F3DDE4 |
+
+- Font chữ: Nunito, ưu tiên dễ đọc và hiển thị tiếng Việt tốt.
+- Thẻ bo góc 12–16px, bóng đổ nhẹ.
+- Sidebar màu trắng, điểm nhấn hồng đào.
+- Nền có hoa văn hoa lá, đường cong hoặc cánh hoa chuyển động chậm.
+- Hoa văn chỉ nằm phía sau, không che chữ và không làm chậm ứng dụng.
+- Biểu đồ doanh thu dùng màu đồng bộ với nhận diện thương hiệu.
+- Tất cả màu sắc phải được khai báo tập trung để thay đổi một lần trên toàn ứng dụng.
+
+### 6. Logic và back end
+
+### Logic và back end
+
+### Xử lý từng tính năng
+
+| Tính năng | Kích hoạt khi | Xử lý | Kết quả |
+|---|---|---|---|
+| Thêm khách hàng | Bán Hàng nhập hồ sơ | Kiểm tra số điện thoại và thông tin trùng | Lưu khách hàng |
+| Chuyển học viên | Khách hàng đăng ký khóa học | Phân loại theo nhóm Giảm mỡ hoặc Dinh dưỡng | Đưa vào danh sách đúng nhóm |
+| Tạo lớp | Tuyển Sinh thêm lớp | Kiểm tra khóa học, mã lớp và sĩ số | Tạo lớp mới |
+| Phân lớp | Chọn học viên và lớp | Kiểm tra nhóm khóa học, sĩ số và mã học viên | Ghi nhận đăng ký |
+| Cấp mã học viên | Học viên được đưa vào lớp | Tìm mã trống từ 001 đến 100 trong lớp | Cấp mã không trùng |
+| Thanh toán | Kế Toán nhập giao dịch | Cộng tiền đã thu, tính tiền còn lại | Cập nhật trạng thái học phí |
+| Điểm danh | Mở buổi học | Lấy danh sách học viên thuộc lớp | Lưu trạng thái tham gia |
+| Xếp lịch | Tuyển Sinh phân công Bác sĩ | Kiểm tra lịch và thông tin Viện | Tạo lịch giảng dạy |
+| Nhập điểm | Tuyển Sinh nhập điểm | So sánh điểm với điểm đạt | Xác định đạt hoặc không đạt |
+| Cấp giấy | Học viên đạt yêu cầu | Kiểm tra loại giấy cần cấp | Tạo hồ sơ chứng nhận/chứng chỉ |
+| Giao nhận | Giấy đã được cấp | Lấy địa chỉ học viên và tạo hồ sơ giao nhận | Theo dõi tình trạng giao |
+| Báo cáo | Người dùng mở báo cáo | Tổng hợp dữ liệu từ giao dịch và lớp học | Hiển thị số liệu chính xác |
+
+Quy tắc nghiệp vụ bắt buộc:
+
+- Học viên chưa đóng đủ tiền vẫn được phân lớp và học bình thường.
+- Khi đưa vào lớp, hiển thị rõ Đã hoàn tất học phí hoặc Chưa hoàn tất học phí.
+- Công nợ được tính bằng tổng học phí trừ tổng giao dịch đã xác nhận.
+- Không ghi nhận tiền chưa thu vào doanh thu thực tế.
+- Một lớp không vượt quá 100 học viên.
+- Mã học viên chỉ duy nhất trong phạm vi một lớp.
+- Khi sửa mã hoặc chuyển lớp phải kiểm tra trùng trước khi lưu.
+- Một học viên có thể được cấp cả chứng nhận và chứng chỉ nếu đáp ứng điều kiện của từng loại.
+- Không cấp giấy tự động nếu chưa có kết quả thi đạt được xác nhận.
+
+### Tự động hóa
+
+**Khi có dữ liệu mới:**
+
+- Khách hàng đăng ký khóa học: Tự động phân loại nhóm dịch vụ.
+- Khách hàng được xác nhận đăng ký: Tạo hồ sơ học viên hoặc liên kết hồ sơ đã có.
+- Học viên được phân lớp: Tự động cấp mã học viên và cập nhật tình trạng học phí.
+- Có giao dịch mới: Tự động tính lại số tiền còn nợ.
+- Có kết quả thi: Tự động xác định đạt hoặc không đạt.
+- Có chứng nhận được cấp: Tự động tạo hồ sơ chờ giao nhận.
+
+**Theo lịch:**
+
+- Hằng ngày: Kiểm tra các khoản công nợ đến hạn.
+- Hằng tuần: Tổng hợp tình hình học viên, điểm danh và lớp học.
+- Cuối tháng: Tổng hợp doanh thu, công nợ và báo cáo từng khóa học.
+
+Trong phiên bản đầu, các tác vụ theo lịch có thể được thực hiện bằng chức năng kiểm tra dữ liệu khi người dùng mở module hoặc nút tổng hợp báo cáo.
+
+### Phân quyền
+
+- Giám Đốc: Toàn quyền xem và quản lý hệ thống.
+- Bán Hàng: Quản lý khách hàng và thông tin đăng ký.
+- Tuyển Sinh: Quản lý lớp, học viên, lịch, điểm danh và kết quả thi.
+- Kế Toán: Quản lý giao dịch, công nợ và báo cáo tài chính.
+- Health Coach: Quản lý học viên giảm mỡ và Huấn luyện viên.
+- Hành Chính Nhân Sự: Quản lý nhân sự và phòng ban.
+- Marketing: Xem dữ liệu được cấp quyền.
+- Kích Sữa: Quản lý khách hàng và hồ sơ dịch vụ được giao.
+
+Phải kiểm tra quyền tại cả giao diện và phía Firebase. Không chỉ ẩn nút trên giao diện để thay thế việc bảo vệ dữ liệu.
+
+### Checklist bảo mật
+
+- [ ] Bật Security Rules của Firestore, không để chế độ mở cho tất cả.
+- [ ] Bắt buộc đăng nhập trước khi xem dữ liệu nội bộ.
+- [ ] Mỗi tài khoản chỉ được thao tác trong phạm vi quyền được cấp.
+- [ ] Không đưa mật khẩu hoặc thông tin bí mật vào mã nguồn công khai.
+- [ ] Không cho phép nhân viên tự ý xóa giao dịch đã xác nhận hoặc nhật ký hoạt động.
+- [ ] Ghi nhật ký người tạo, người sửa, thời gian và nội dung thay đổi đối với dữ liệu quan trọng.
+
+---
+
+## Nguyên tắc vàng
+
+1. Thiết kế dữ liệu trước, giao diện sau.
+2. Làm từng phần nhỏ, chạy được rồi mới làm tiếp.
+3. Thử bằng dữ liệu mẫu trước, dữ liệu khách thật sau.
+4. Lưu điểm khôi phục sau mỗi vòng chạy ổn.
+5. Luôn đưa file luật cho AI đọc, không để AI tự đoán.
+6. Cho người thật dùng thử trước khi ra mắt.
